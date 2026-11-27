@@ -61,8 +61,25 @@
         <section id="resultados" class="results-section" aria-labelledby="results-title">
           <div class="section-heading"><div><p class="eyebrow">ENCUENTRA TU PUNTO DE PARTIDA</p><h2 id="results-title">Puntos de embarque</h2></div><p id="result-count" role="status" aria-live="polite" aria-atomic="true"></p></div>
           <div class="filter-bar" role="group" aria-label="Tipo de punto de embarque"><button type="button" class="filter active" data-type="" aria-pressed="true">Todos</button><button type="button" class="filter" data-type="terminal_zonal" aria-pressed="false">Terminales zonales</button><button type="button" class="filter" data-type="paradero" aria-pressed="false">Paraderos</button><button type="button" id="reset-filters" class="reset-button" hidden>Limpiar filtros</button></div>
-          <div id="results" class="destination-results"></div>
-          <p class="catalog-footnote">Ubicaciones precisas pendientes. No mostramos pines hasta confirmar las coordenadas.</p>
+          <div class="view-toolbar">
+            <div class="view-switch" role="group" aria-label="Vista de puntos de embarque"><button type="button" id="show-list" aria-pressed="true" aria-controls="list-panel">Lista</button><button type="button" id="show-map" aria-pressed="false" aria-controls="map-panel">Mapa</button></div>
+            <label class="demo-toggle"><input type="checkbox" id="show-demo" /> Mostrar puntos simulados (solo demo)</label>
+          </div>
+          <div id="list-panel">
+            <div id="results" class="destination-results"></div>
+            <section id="demo-list" class="demo-section" aria-label="Demostración separada del catálogo" hidden></section>
+          </div>
+          <section id="map-panel" aria-labelledby="map-title" hidden>
+            <h3 id="map-title">Mapa de Puno</h3>
+            <p class="map-caption">El mapa muestra los puntos ubicados de la ciudad elegida. El buscador filtra la lista. El centro de la vista es aproximado; no representa un paradero.</p>
+            <p id="map-summary" class="map-summary"></p>
+            <p id="map-status" class="map-status" role="status" aria-live="polite">Abre la vista de mapa para cargarla.</p>
+            <div id="map" aria-label="Mapa interactivo de puntos de embarque"></div>
+            <p class="map-credit">Mapa base: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Colaboradores de OpenStreetMap</a> · <a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a></p>
+            <div class="map-actions"><button type="button" id="retry-map" class="secondary-button">Reintentar mapa base</button><button type="button" id="back-to-list" class="secondary-button">Volver a la lista</button></div>
+            <div id="map-pending"></div>
+          </section>
+          <p class="catalog-footnote">Los puntos sin coordenadas siguen disponibles en la lista. No se les asignan pines aproximados.</p>
         </section>
 
         <section id="catalogo" class="destination-section" aria-labelledby="destinations-title"><div class="section-heading"><div><p class="eyebrow">UN POCO MÁS CERCA</p><h2 id="destinations-title">Destinos del catálogo</h2></div><span class="section-note">Dentro de nuestra región</span></div><div id="destination-list" class="destination-grid"></div></section>

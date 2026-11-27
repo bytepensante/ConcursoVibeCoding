@@ -85,3 +85,33 @@ Verifica el buscador en una pantalla de celular y guarda este mensaje íntegro c
 - Se comprobó además `Atlantis` → **Destino no encontrado** y Juliaca + `  LAM  ` → Lampa / Las Mercedes.
 - El detalle de Las Mercedes muestra la referencia, Lampa con ficha 11786 y Santa Lucía con ficha 2771, con sus estados. Se verificaron el cierre con Escape y el enfoque del botón de cierre.
 - La vista móvil y el diálogo no presentan desbordamiento horizontal. No se registraron errores de consola durante la comprobación.
+
+## Prompt 03
+
+Texto completo recibido, conservando los caracteres de escape del mensaje:
+
+```text
+Integra un mapa interactivo con Leaflet y un mapa base con atribución visible. Traza marcadores para los puntos de embarque de la ciudad seleccionada. Al tocar un marcador, abre la misma ficha que se usa en el buscador y muestra los destinos del punto. Al elegir un resultado con coordenadas, centra el mapa en su marcador.\
+\
+Registra la fuente de las coordenadas si puedes comprobarlas. Si un punto queda pendiente de ubicar, mantenlo disponible en la lista y muestra “Ubicación pendiente de confirmar” en su ficha. Si la demo requiere marcadores de ejemplo, identifícalos explícitamente como simulados y mantenlos separados de los registros documentados.\
+\
+En celular, permite alternar fácilmente entre lista y mapa. Comprueba que cambiar de ciudad actualiza ambas vistas y que el buscador y las fichas siguen funcionando si el mapa base no carga. Guarda este mensaje íntegro como Prompt 03 en HISTORIAL_PROMPTS.md.
+```
+
+### Implementación y herramientas del Prompt 03
+
+- Leaflet 1.9.4 instalado desde npm, con teselas de OpenStreetMap y atribución visible. Carga independiente del buscador y las fichas, vista Lista/Mapa, estado de carga, reintento y aviso ante fallos.
+- Se consultó la documentación oficial de Leaflet y se buscaron referencias para ubicar los paraderos. Las referencias disponibles no permitieron comprobar la ubicación precisa de los dos puntos documentados; se mantienen `coordenadas: null` y `fuentesCoordenadas: []`.
+- Dos ejemplos ficticios, uno por ciudad, en `demo-mapa.json`, fuera del catálogo y del buscador. Demo opcional, desactivada al inicio, con marcadores S y fichas identificadas como simuladas. Sus coordenadas no se atribuyen a los paraderos documentados.
+- Se reutiliza la misma ficha desde lista y marcador. Los puntos con coordenadas centran el mapa; los pendientes permanecen accesibles y muestran el texto solicitado.
+- Se usaron Codex, PowerShell/Node.js/npm, `apply_patch`, reloj UTC, consulta web y navegador integrado. Se mantienen los skills Sites y Computer Use ya descritos. No se utilizaron subagentes ni generación de imágenes.
+
+### Verificación del Prompt 03
+
+- `npm test`: 15 pruebas aprobadas. Incluyen rechazo de coordenadas inválidas, separación de puntos por ciudad y aislamiento de la demo frente al catálogo y el buscador.
+- `npm run build`: compilación correcta; Leaflet se distribuye localmente en un módulo separado.
+- Navegador con viewport **390 × 844**: mapa base OpenStreetMap cargado y atribución visible; marcador simulado abre la ficha compartida, identificada como simulada, con su destino ficticio.
+- Puno → Juliaca: cambian el título, el marcador simulado (el de Puno desaparece), el punto pendiente y los resultados de la lista. Juliaca + `LAM` sigue mostrando Las Mercedes; su ficha conserva Lampa, Santa Lucía, sus estados y fuentes y el texto **Ubicación pendiente de confirmar**.
+- Seleccionar la ficha simulada desde la lista cambia a mapa, centra y resalta el marcador correspondiente. Se comprobó en ambas ciudades.
+- Con `?probarMapaSinBase=1` en desarrollo se provocaron errores reales de las imágenes de la capa, se observó el aviso de fallo y se abrió un marcador. Después se cambió a Juliaca, se volvió a Lista, se buscó Lampa y se abrió la ficha documentada de Las Mercedes con sus destinos y fuentes. El fallo de la base no bloqueó esas funciones.
+- Los dos puntos documentados siguen sin coordenadas y no reciben marcadores. Los ejemplos se activan explícitamente y nunca se mezclan con los resultados del buscador.

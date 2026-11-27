@@ -1,6 +1,6 @@
 # Rumbo Puno
 
-Base de una web en español para encontrar puntos de embarque del transporte local dentro de la región Puno. Vite, JavaScript, HTML y CSS, sin backend ni servicios externos en tiempo de ejecución.
+Web en español para encontrar puntos de embarque del transporte local dentro de la región Puno. Vite, JavaScript, HTML y CSS, sin backend. El catálogo es local; el mapa interactivo usa Leaflet instalado con npm y teselas externas de OpenStreetMap.
 
 ## Ejecutar
 
@@ -28,6 +28,7 @@ El catálogo está en `src/data/catalogo.json`:
 
 - `ciudadesSalida`: Puno y Juliaca.
 - `puntosEmbarque`: ubicación de embarque, ciudad, tipo y referencia. `coordenadas: null` significa ubicación precisa desconocida; nunca se sustituye por `0,0` ni por un centro urbano.
+- Las coordenadas conocidas usan `{ "latitud": número, "longitud": número }` y `fuentesCoordenadas` conserva su procedencia, separada de las fuentes de las salidas. Los dos puntos iniciales permanecen sin coordenadas: no se pudo comprobar su posición precisa.
 - `destinos`: localidades de destino, independientes de los puntos de embarque.
 - `salidasDirectas`: relación entre `puntoEmbarqueId` y `destinoId`. Un punto puede tener varios destinos y un destino varios puntos. Cada salida tiene sus propias fuentes, estado y fecha de verificación en campo (actualmente `null`). No representa una hora de salida.
 - `accesosDocumentados`: contexto de acceso con tramo intermedio, separado de las salidas directas. No alimenta el listado de servicios directos.
@@ -52,7 +53,18 @@ Se distingue **Destino no encontrado** de **No hay una salida directa registrada
 
 El botón **Ver punto y todos sus destinos** abre un detalle con el nombre, referencia para llegar y todas las salidas directas del punto, cada una con su estado y fuente cuando existe. El detalle de Las Mercedes muestra Lampa y Santa Lucía incluso al buscar solo Lampa. Puede cerrarse con el botón o la tecla Escape. La ilustración es decorativa y no representa un mapa ni coordenadas verificadas.
 
-Esta entrega cubre la base y los datos. No incluye horarios, tarifas, reservas, geolocalización ni validaciones de campo. Todo el catálogo se distribuye con la aplicación; no hay consultas a MINCETUR al usar los filtros.
+No incluye horarios, tarifas, reservas, ubicación del usuario ni validaciones de campo. Todo el catálogo se distribuye con la aplicación; no hay consultas a MINCETUR al usar los filtros.
+
+## Mapa y funcionamiento sin mapa base
+
+- Los botones **Lista** y **Mapa** alternan las vistas también en celular. Cambiar de ciudad actualiza los resultados, los puntos pendientes y todos sus marcadores, sin mezclar ciudades. La búsqueda filtra la lista; el mapa muestra los puntos con coordenadas de toda la ciudad.
+- El mapa tiene atribución visible a OpenStreetMap y Leaflet. Los centros de ciudad son solo encuadres aproximados, nunca marcadores de embarque.
+- Tocar un marcador abre la misma ficha de la lista. Elegir un punto con coordenadas muestra el mapa y lo centra en su marcador; cerrar la ficha permite verlo seleccionado.
+- Sin coordenadas, el punto sigue en la lista y su ficha indica **Ubicación pendiente de confirmar**. También se puede abrir desde la lista de pendientes bajo el mapa.
+- La demo es opcional y empieza desactivada. **Mostrar puntos simulados (solo demo)** habilita un punto ficticio por ciudad, con marcador naranja **S** y ficha rotulada **Simulado**. Está en `src/data/demo-mapa.json`, separada de los puntos y las salidas documentadas. No representa ubicaciones ni servicios reales, no participa del buscador y no sirve para viajar.
+- Leaflet se carga solo al abrir el mapa. El catálogo, el buscador y las fichas no esperan las teselas. Ante errores de imágenes o espera prolongada, se informa del fallo y quedan disponibles los marcadores, las fichas, el reintento del mapa base y el regreso a la lista.
+
+Para reproducir un fallo de teselas **solo en desarrollo**, abre `http://127.0.0.1:5173/?probarMapaSinBase=1`. La capa solicita imágenes locales inexistentes para disparar los eventos reales de error de Leaflet. Activa la demo, prueba un marcador, vuelve a Lista, busca Lampa desde Juliaca y abre Las Mercedes. Este parámetro no cambia la capa de producción. No se simula una verificación geográfica.
 
 ## Historial y commits
 

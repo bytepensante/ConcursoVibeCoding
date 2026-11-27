@@ -12,7 +12,8 @@
       "nombre": "Paradero Jr. Lampa con Av. Costanera",
       "tipo": "paradero",
       "referencia": "Intersección del Jr. Lampa con la Av. Costanera, Puno.",
-      "coordenadas": null
+      "coordenadas": null,
+      "fuentesCoordenadas": []
     },
     {
       "id": "juliaca-las-mercedes",
@@ -20,7 +21,8 @@
       "nombre": "Terminal Zonal Las Mercedes",
       "tipo": "terminal_zonal",
       "referencia": "Juliaca. Dirección precisa pendiente de confirmar.",
-      "coordenadas": null
+      "coordenadas": null,
+      "fuentesCoordenadas": []
     }
   ],
   "destinos": [

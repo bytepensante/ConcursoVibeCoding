@@ -1,0 +1,31 @@
+{
+  "descripcion": "Datos ficticios para probar la interfaz del mapa. No representan paraderos ni servicios reales y no pertenecen al catálogo documentado.",
+  "puntos": [
+    {
+      "id": "demo-puno",
+      "ciudadId": "puno",
+      "nombre": "Punto de ejemplo en Puno · Simulado",
+      "tipo": "paradero",
+      "simulado": true,
+      "referencia": "Ejemplo ficticio para probar el mapa. No uses este punto como referencia para viajar.",
+      "coordenadas": { "latitud": -15.837, "longitud": -70.023 },
+      "fuentesCoordenadas": [],
+      "salidas": [
+        { "id": "demo-salida-puno", "destinoNombre": "Destino de ejemplo · Simulado", "estadoVerificacion": "Simulado: no representa un servicio real", "fuentes": [] }
+      ]
+    },
+    {
+      "id": "demo-juliaca",
+      "ciudadId": "juliaca",
+      "nombre": "Punto de ejemplo en Juliaca · Simulado",
+      "tipo": "paradero",
+      "simulado": true,
+      "referencia": "Ejemplo ficticio para probar el mapa. No uses este punto como referencia para viajar.",
+      "coordenadas": { "latitud": -15.497, "longitud": -70.136 },
+      "fuentesCoordenadas": [],
+      "salidas": [
+        { "id": "demo-salida-juliaca", "destinoNombre": "Destino de ejemplo · Simulado", "estadoVerificacion": "Simulado: no representa un servicio real", "fuentes": [] }
+      ]
+    }
+  ]
+}

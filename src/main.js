@@ -1,12 +1,71 @@
 import catalogo from './data/catalogo.json';
 import { buscarDestinos } from './catalogo.js';
+import demo from './data/demo-mapa.json';
+import { puntosDeCiudad, separarUbicaciones, tieneCoordenadas } from './ubicaciones.js';
 
 const origin = document.querySelector('#origin');
 const destination = document.querySelector('#destination');
 const results = document.querySelector('#results');
 const count = document.querySelector('#result-count');
 const detail = document.querySelector('#point-detail');
+const demoToggle = document.querySelector('#show-demo');
+const mapStatus = document.querySelector('#map-status');
 let tipo = '';
+let vista = 'lista';
+let controladorMapa;
+let cargaMapa;
+let puntoSeleccionado;
+
+function puntosSimulados() {
+  return demoToggle.checked ? puntosDeCiudad(demo.puntos, origin.value) : [];
+}
+
+function puntosEnMapa() {
+  return [...puntosDeCiudad(catalogo.puntosEmbarque, origin.value), ...puntosSimulados()];
+}
+
+function actualizarMapa() {
+  const { ubicados, pendientes } = separarUbicaciones(catalogo.puntosEmbarque, origin.value);
+  const simulados = puntosSimulados();
+  document.querySelector('#map-title').textContent = `Mapa de ${nombreCiudad(origin.value)}`;
+  document.querySelector('#map-summary').textContent = `${ubicados.length} puntos documentados ubicados · ${pendientes.length} pendientes de confirmar${simulados.length ? ` · ${simulados.length} punto simulado (S), ajeno al catálogo` : ''}`;
+  document.querySelector('#map-pending').innerHTML = pendientes.length ? `<h4>Disponibles sin ubicación confirmada</h4><p>Estos puntos siguen en la lista y no tienen marcador.</p>${pendientes.map((punto) => `<button type="button" class="secondary-button" data-point="${escapeHTML(punto.id)}" aria-haspopup="dialog">${escapeHTML(punto.nombre)} · Ubicación pendiente de confirmar</button>`).join('')}` : '';
+  document.querySelector('#demo-list').hidden = !simulados.length;
+  document.querySelector('#demo-list').innerHTML = simulados.length ? `<h3>Demostración separada · Simulado</h3><p>Puntos y destinos ficticios. No forman parte de los resultados del buscador ni sirven para viajar.</p>${simulados.map((punto) => `<article class="demo-card"><h4>${escapeHTML(punto.nombre)}</h4><p>Ubicación simulada, sin fuente geográfica verificada.</p><button type="button" class="secondary-button" data-point="${escapeHTML(punto.id)}" aria-haspopup="dialog">Ver ficha simulada y centrar mapa</button></article>`).join('')}` : '';
+  controladorMapa?.actualizar(origin.value, puntosEnMapa());
+}
+
+async function iniciarMapa() {
+  if (!cargaMapa) {
+    mapStatus.textContent = 'Preparando mapa… La lista y las fichas siguen disponibles.';
+    cargaMapa = import('./mapa.js').then(({ crearMapa }) => {
+      controladorMapa = crearMapa({
+        elemento: document.querySelector('#map'), estado: mapStatus, abrirPunto,
+        probarFallo: import.meta.env.DEV && new URLSearchParams(location.search).get('probarMapaSinBase') === '1',
+      });
+      actualizarMapa();
+      return controladorMapa;
+    }).catch(() => {
+      mapStatus.textContent = 'El mapa no está disponible. Puedes seguir usando la lista y las fichas.';
+      mapStatus.dataset.estado = 'error';
+      cargaMapa = null;
+      return null;
+    });
+  }
+  const mapa = await cargaMapa;
+  if (vista === 'mapa') mapa?.mostrar();
+  if (puntoSeleccionado) mapa?.enfocar(puntoSeleccionado);
+  return mapa;
+}
+
+function cambiarVista(nuevaVista) {
+  vista = nuevaVista;
+  document.querySelector('#list-panel').hidden = vista !== 'lista';
+  document.querySelector('#map-panel').hidden = vista !== 'mapa';
+  document.querySelector('#show-list').setAttribute('aria-pressed', String(vista === 'lista'));
+  document.querySelector('#show-map').setAttribute('aria-pressed', String(vista === 'mapa'));
+  if (vista === 'mapa') void iniciarMapa();
+}
 
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const nombreDestino = (id) => catalogo.destinos.find((destino) => destino.id === id)?.nombre ?? '';
@@ -20,8 +79,8 @@ function fuentesHTML(fuentes = []) {
   return fuentes.map((fuente) => `<div class="source"><a href="${escapeHTML(fuente.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(fuente.entidad)} · ${escapeHTML(fuente.titulo)} <span class="sr-only">(abre en otra pestaña)</span></a><p>${escapeHTML(fuente.seccion ?? '')}${fuente.nota ? `. ${escapeHTML(fuente.nota)}` : ''}</p></div>`).join('');
 }
 
-function salidaHTML(salida, { desplegada = false, nivel = 5 } = {}) {
-  return `<div class="departure"><div class="departure-heading"><span class="route-dot" aria-hidden="true"></span><h${nivel}>${escapeHTML(nombreDestino(salida.destinoId))}</h${nivel}><span class="direct-label">Directo</span></div><p class="verification"><span aria-hidden="true">◷</span> ${escapeHTML(salida.estadoVerificacion ?? 'Sin estado registrado')}</p>${desplegada ? fuentesHTML(salida.fuentes) : `<details><summary>Consultar fuente</summary>${fuentesHTML(salida.fuentes)}</details>`}</div>`;
+function salidaHTML(salida, { desplegada = false, nivel = 5, simulado = false } = {}) {
+  return `<div class="departure"><div class="departure-heading"><span class="route-dot" aria-hidden="true"></span><h${nivel}>${escapeHTML(salida.destinoNombre ?? nombreDestino(salida.destinoId))}</h${nivel}><span class="direct-label">${simulado ? 'Simulado' : 'Directo'}</span></div><p class="verification"><span aria-hidden="true">◷</span> ${escapeHTML(salida.estadoVerificacion ?? 'Sin estado registrado')}</p>${desplegada ? fuentesHTML(salida.fuentes) : `<details><summary>Consultar fuente</summary>${fuentesHTML(salida.fuentes)}</details>`}</div>`;
 }
 
 function puntoHTML(punto) {
@@ -31,7 +90,7 @@ function puntoHTML(punto) {
     <p class="point-reference">${escapeHTML(punto.referencia)}</p>
     <div class="departures"><p class="small-label">SALIDA DIRECTA DOCUMENTADA</p>${punto.salidas.map((salida) => salidaHTML(salida)).join('')}</div>
     <button type="button" class="secondary-button open-point" data-point="${escapeHTML(punto.id)}" aria-haspopup="dialog" aria-label="Ver detalle de ${escapeHTML(punto.nombre)}">Ver punto y todos sus destinos</button>
-    <div class="location-pending">${icon('paradero')}<span>Ubicación precisa pendiente de confirmar</span></div>
+    <div class="location-pending">${icon('paradero')}<span>${tieneCoordenadas(punto) ? 'Ubicación disponible en el mapa' : 'Ubicación pendiente de confirmar'}</span></div>
   </article>`;
 }
 
@@ -76,11 +135,17 @@ function setType(value) {
 }
 
 function abrirPunto(id) {
-  const punto = catalogo.puntosEmbarque.find((item) => item.id === id && item.ciudadId === origin.value);
+  const punto = puntosEnMapa().find((item) => item.id === id);
   if (!punto) return;
   // El detalle conserva todas las salidas del punto, independientemente de la búsqueda.
-  const salidas = catalogo.salidasDirectas.filter((salida) => salida.puntoEmbarqueId === punto.id);
-  document.querySelector('#point-detail-content').innerHTML = `<p class="eyebrow">${escapeHTML(nombreCiudad(punto.ciudadId))} · ${punto.tipo === 'terminal_zonal' ? 'TERMINAL ZONAL' : 'PARADERO'}</p><h2 id="point-detail-title">${escapeHTML(punto.nombre)}</h2><section class="detail-reference"><h3>Referencia para llegar</h3><p>${escapeHTML(punto.referencia)}</p><p class="catalog-footnote">Ubicación precisa pendiente de confirmar.</p></section><section class="detail-departures"><h3>Todos los destinos de este punto</h3><p class="detail-caption">Salidas directas registradas. Confirma el servicio antes de viajar.</p>${salidas.map((salida) => salidaHTML(salida, { desplegada: true, nivel: 4 })).join('')}</section>`;
+  const salidas = punto.simulado ? punto.salidas : catalogo.salidasDirectas.filter((salida) => salida.puntoEmbarqueId === punto.id);
+  const ubicacion = punto.simulado ? '<p class="demo-warning">Simulado: coordenadas, punto y destino ficticios. No usar para viajar.</p>' : tieneCoordenadas(punto) ? `<p>Coordenadas: ${punto.coordenadas.latitud}, ${punto.coordenadas.longitud}</p>${fuentesHTML(punto.fuentesCoordenadas)}` : '<p class="catalog-footnote">Ubicación pendiente de confirmar</p>';
+  document.querySelector('#point-detail-content').innerHTML = `<p class="eyebrow">${escapeHTML(nombreCiudad(punto.ciudadId))} · ${punto.simulado ? 'SIMULADO' : punto.tipo === 'terminal_zonal' ? 'TERMINAL ZONAL' : 'PARADERO'}</p><h2 id="point-detail-title">${escapeHTML(punto.nombre)}</h2><section class="detail-reference"><h3>Referencia para llegar</h3><p>${escapeHTML(punto.referencia)}</p>${ubicacion}</section><section class="detail-departures"><h3>Todos los destinos de este punto</h3><p class="detail-caption">${punto.simulado ? 'Demostración separada del catálogo documentado.' : 'Salidas directas registradas. Confirma el servicio antes de viajar.'}</p>${salidas.map((salida) => salidaHTML(salida, { desplegada: true, nivel: 4, simulado: punto.simulado })).join('')}</section>`;
+  if (tieneCoordenadas(punto)) {
+    puntoSeleccionado = punto.id;
+    cambiarVista('mapa');
+    document.querySelector('#map-panel').scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
   detail.showModal();
 }
 
@@ -93,10 +158,13 @@ document.querySelector('#destination-list').innerHTML = catalogo.destinos.map((d
 document.querySelector('#search-form').addEventListener('submit', (event) => {
   event.preventDefault();
   render();
+  cambiarVista('lista');
   document.querySelector('#resultados').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
 });
 origin.addEventListener('change', () => {
+  puntoSeleccionado = null;
   render();
+  actualizarMapa();
   document.querySelectorAll('.destination-cta').forEach((element) => { element.textContent = `Buscar desde ${nombreCiudad(origin.value)}`; });
 });
 destination.addEventListener('input', render);
@@ -106,7 +174,7 @@ document.querySelector('.filter-bar').addEventListener('click', (event) => {
   setType(button.dataset.type);
   render();
 });
-document.querySelector('#reset-filters').addEventListener('click', reset);
+document.querySelector('#reset-filters').addEventListener('click', () => { reset(); cambiarVista('lista'); });
 results.addEventListener('click', (event) => {
   if (event.target.closest('#empty-reset')) reset();
   const via = event.target.closest('[data-via]');
@@ -115,8 +183,6 @@ results.addEventListener('click', (event) => {
     setType('');
     render();
   }
-  const point = event.target.closest('[data-point]');
-  if (point) abrirPunto(point.dataset.point);
   if (event.target.closest('[data-show-types]')) {
     setType('');
     render();
@@ -128,7 +194,27 @@ document.querySelector('#destination-list').addEventListener('click', (event) =>
   destination.value = nombreDestino(button.dataset.destination);
   setType('');
   render();
+  cambiarVista('lista');
   document.querySelector('#buscador').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   destination.focus({ preventScroll: true });
 });
+document.querySelector('#resultados').addEventListener('click', (event) => {
+  const point = event.target.closest('[data-point]');
+  if (point) abrirPunto(point.dataset.point);
+});
+document.querySelector('#show-list').addEventListener('click', () => cambiarVista('lista'));
+document.querySelector('#back-to-list').addEventListener('click', () => cambiarVista('lista'));
+document.querySelector('#show-map').addEventListener('click', () => cambiarVista('mapa'));
+document.querySelector('#retry-map').addEventListener('click', async () => {
+  if (controladorMapa) controladorMapa.reintentar();
+  else await iniciarMapa();
+});
+demoToggle.addEventListener('change', () => { puntoSeleccionado = null; actualizarMapa(); });
+detail.addEventListener('close', () => {
+  if (vista === 'mapa') {
+    document.querySelector('#show-map').focus({ preventScroll: true });
+    document.querySelector('#map-panel').scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+});
 render();
+actualizarMapa();
