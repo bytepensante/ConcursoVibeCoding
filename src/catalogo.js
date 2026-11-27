@@ -1,0 +1,17 @@
+// Salidas directas enlaza puntos y destinos: no se infieren rutas entre ciudades.
+export function buscarPuntos(catalogo, { ciudadId = '', destinoId = '', tipo = '' } = {}) {
+  return catalogo.puntosEmbarque
+    .filter((punto) => (!ciudadId || punto.ciudadId === ciudadId) && (!tipo || punto.tipo === tipo))
+    .map((punto) => ({
+      ...punto,
+      salidas: catalogo.salidasDirectas.filter((salida) =>
+        salida.puntoEmbarqueId === punto.id && (!destinoId || salida.destinoId === destinoId)),
+    }))
+    .filter((punto) => punto.salidas.length > 0);
+}
+
+export function buscarAccesos(catalogo, { ciudadId = '', destinoId = '' } = {}) {
+  if (!destinoId) return [];
+  return catalogo.accesosDocumentados.filter((acceso) =>
+    acceso.destinoId === destinoId && (!ciudadId || acceso.ciudadOrigenId === ciudadId));
+}

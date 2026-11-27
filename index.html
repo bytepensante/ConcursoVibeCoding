@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#153d3b" />
+    <meta name="description" content="Encuentra puntos de embarque del transporte local desde Puno y Juliaca. Consulta destinos, referencias y fuentes documentales." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Rumbo Puno · Encuentra dónde embarcar</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#buscador">Ir al buscador</a>
+    <header class="site-header wrapper">
+      <a class="brand" href="./" aria-label="Rumbo Puno, inicio"><span class="brand-icon" aria-hidden="true">r<span>•</span></span><span>rumbo<span class="brand-region">puno</span></span></a>
+      <nav aria-label="Navegación principal"><a href="#resultados">Puntos de embarque</a><a href="#catalogo">Destinos</a><a href="#acerca">Sobre el proyecto</a></nav>
+      <span class="header-label">Hecho para movernos cerca</span>
+    </header>
+
+    <main>
+      <section class="hero wrapper" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> TRANSPORTE LOCAL · REGIÓN PUNO</p>
+          <h1 id="hero-title">Tu próximo destino.<br /><em>El paradero correcto.</em></h1>
+          <p class="hero-description">Encuentra dónde embarcar para viajar por nuestra región. Terminales zonales y pequeños paraderos, en un solo lugar.</p>
+          <div class="hero-meta"><span>Salidas desde <strong>Puno y Juliaca</strong></span><span class="edition">Catálogo inicial</span></div>
+        </div>
+        <div class="landscape" aria-hidden="true">
+          <svg viewBox="0 0 540 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="426" cy="66" r="30" fill="#efb159"/>
+            <path d="M0 181 95 68 155 141 214 101 296 189 358 116 468 204 540 157V300H0Z" fill="#d5e0d6"/>
+            <path d="m63 106 32-38 36 44-25-12-17 13-10-15Z" fill="#fff"/>
+            <path d="M0 220 93 167 192 212 287 171 396 224 489 190 540 218V300H0Z" fill="#92b6a3"/>
+            <path d="M0 248c101-20 132 19 223 5s206-19 317 7v40H0Z" fill="#a7d2d6"/>
+            <path d="M46 273h99m22 11h62m128-15h106m-166 20h54" stroke="#e4f1ed" stroke-width="3" stroke-linecap="round"/>
+            <path d="M127 214c9-49 120 7 151-36s42-83 93-52" stroke="#f9fcf7" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 10"/>
+            <path d="M127 184c-14 0-24 10-24 23 0 18 24 36 24 36s24-18 24-36c0-13-10-23-24-23Z" fill="#153d3b"/><circle cx="127" cy="207" r="8" fill="#fff"/>
+            <path d="M371 93c-14 0-24 10-24 23 0 18 24 36 24 36s24-18 24-36c0-13-10-23-24-23Z" fill="#dc663f"/><circle cx="371" cy="116" r="8" fill="#fff"/>
+            <rect x="302" y="193" width="51" height="32" rx="7" fill="#f9fcf7"/><rect x="309" y="199" width="15" height="12" rx="2" fill="#5b8581"/><rect x="328" y="199" width="17" height="12" rx="2" fill="#5b8581"/><circle cx="313" cy="226" r="5" fill="#153d3b"/><circle cx="342" cy="226" r="5" fill="#153d3b"/>
+          </svg>
+          <span class="landscape-caption">Cerca de casa, más lejos juntos.</span>
+        </div>
+      </section>
+
+      <section id="buscador" class="search-panel wrapper" aria-label="Buscar puntos de embarque">
+        <form id="search-form">
+          <div class="field"><label for="origin">¿Desde dónde sales?</label><div class="select-wrap"><select id="origin" name="origin"><option value="">Puno y Juliaca</option><option value="puno">Puno</option><option value="juliaca">Juliaca</option></select></div></div>
+          <div class="field destination-field"><label for="destination">¿A dónde quieres ir?</label><div class="select-wrap"><select id="destination" name="destination"><option value="">Todos los destinos</option></select></div></div>
+          <button class="primary-button" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Buscar paradero</button>
+        </form>
+        <p class="search-caption">Viajes dentro de la región Puno. Elige un destino para encontrar tu punto de salida.</p>
+      </section>
+
+      <div class="content wrapper">
+        <aside class="notice"><span class="notice-icon" aria-hidden="true">i</span><p><strong>Un catálogo que empieza con información documentada.</strong> Las salidas están pendientes de verificar en campo. Confirma el servicio antes de viajar.</p><a href="#acerca">Cómo lo sabemos</a></aside>
+        <section id="resultados" class="results-section" aria-labelledby="results-title">
+          <div class="section-heading"><div><p class="eyebrow">ENCUENTRA TU PUNTO DE PARTIDA</p><h2 id="results-title">Puntos de embarque</h2></div><p id="result-count" role="status" aria-live="polite" aria-atomic="true"></p></div>
+          <div class="filter-bar" role="group" aria-label="Tipo de punto de embarque"><button type="button" class="filter active" data-type="" aria-pressed="true">Todos</button><button type="button" class="filter" data-type="terminal_zonal" aria-pressed="false">Terminales zonales</button><button type="button" class="filter" data-type="paradero" aria-pressed="false">Paraderos</button><button type="button" id="reset-filters" class="reset-button" hidden>Limpiar filtros</button></div>
+          <div id="results" class="point-grid"></div>
+          <p class="catalog-footnote">Ubicaciones precisas pendientes. No mostramos pines hasta confirmar las coordenadas.</p>
+        </section>
+
+        <section id="catalogo" class="destination-section" aria-labelledby="destinations-title"><div class="section-heading"><div><p class="eyebrow">UN POCO MÁS CERCA</p><h2 id="destinations-title">Destinos del catálogo</h2></div><span class="section-note">Dentro de nuestra región</span></div><div id="destination-list" class="destination-grid"></div></section>
+
+        <section id="acerca" class="about-section" aria-labelledby="about-title"><div><p class="eyebrow">INFORMACIÓN CON CONTEXTO</p><h2 id="about-title">Saber de dónde sale<br />también es parte del viaje.</h2></div><div><p>Rumbo Puno reúne puntos de embarque del transporte local. Empezamos con Puno y Juliaca, incluyendo tanto terminales zonales como paraderos pequeños.</p><p>Esta primera versión usa fichas del Inventario Nacional de Recursos Turísticos de MINCETUR. Cada salida conserva su fuente y el estado <strong>“Documentado, pendiente de verificar en campo”</strong>.</p><p>La documentación no confirma que el servicio opere hoy. Los horarios, las tarifas y la ubicación precisa aún no forman parte de este catálogo.</p></div></section>
+      </div>
+    </main>
+    <footer class="site-footer wrapper"><a class="brand footer-brand" href="./">rumbo<span class="brand-region">puno</span></a><p>Una región, muchos caminos.</p><span>Catálogo inicial · Puno, Perú</span></footer>
+    <noscript><p class="wrapper">Activa JavaScript para consultar el catálogo local de puntos de embarque.</p></noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

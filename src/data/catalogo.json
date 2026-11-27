@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "region": "Puno",
+  "ciudadesSalida": [
+    { "id": "puno", "nombre": "Puno" },
+    { "id": "juliaca", "nombre": "Juliaca" }
+  ],
+  "puntosEmbarque": [
+    {
+      "id": "puno-lampa-costanera",
+      "ciudadId": "puno",
+      "nombre": "Paradero Jr. Lampa con Av. Costanera",
+      "tipo": "paradero",
+      "referencia": "Intersección del Jr. Lampa con la Av. Costanera, Puno.",
+      "coordenadas": null
+    },
+    {
+      "id": "juliaca-las-mercedes",
+      "ciudadId": "juliaca",
+      "nombre": "Terminal Zonal Las Mercedes",
+      "tipo": "terminal_zonal",
+      "referencia": "Juliaca. Dirección precisa pendiente de confirmar.",
+      "coordenadas": null
+    }
+  ],
+  "destinos": [
+    { "id": "capachica", "nombre": "Capachica", "provincia": "Puno", "region": "Puno" },
+    { "id": "lampa", "nombre": "Lampa", "provincia": "Lampa", "region": "Puno" },
+    { "id": "santa-lucia", "nombre": "Santa Lucía", "provincia": "Lampa", "region": "Puno" },
+    { "id": "llachon", "nombre": "Llachón", "provincia": "Puno", "region": "Puno" }
+  ],
+  "salidasDirectas": [
+    {
+      "id": "puno-capachica",
+      "puntoEmbarqueId": "puno-lampa-costanera",
+      "destinoId": "capachica",
+      "estadoVerificacion": "Documentado, pendiente de verificar en campo",
+      "fechaVerificacionCampo": null,
+      "fuentes": [
+        {
+          "entidad": "MINCETUR",
+          "titulo": "Comunidad de Llachón · Ficha 1449",
+          "url": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=1449",
+          "seccion": "Ruta de acceso al recurso",
+          "nota": "Documenta el tramo desde el paradero del Jr. Lampa y Av. Costanera, en Puno, hasta Capachica. El acceso a Llachón continúa en otro tramo."
+        }
+      ]
+    },
+    {
+      "id": "juliaca-lampa",
+      "puntoEmbarqueId": "juliaca-las-mercedes",
+      "destinoId": "lampa",
+      "estadoVerificacion": "Documentado, pendiente de verificar en campo",
+      "fechaVerificacionCampo": null,
+      "fuentes": [
+        {
+          "entidad": "MINCETUR",
+          "titulo": "Criadero de chinchillas · Ficha 11786",
+          "url": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=11786",
+          "seccion": "Ruta de acceso al recurso",
+          "nota": "Documenta el tramo del Terminal Zonal Las Mercedes de Juliaca al terminal zonal de la ciudad de Lampa."
+        }
+      ]
+    },
+    {
+      "id": "juliaca-santa-lucia",
+      "puntoEmbarqueId": "juliaca-las-mercedes",
+      "destinoId": "santa-lucia",
+      "estadoVerificacion": "Documentado, pendiente de verificar en campo",
+      "fechaVerificacionCampo": null,
+      "fuentes": [
+        {
+          "entidad": "MINCETUR",
+          "titulo": "Laguna Lagunillas · Ficha 2771",
+          "url": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2771",
+          "seccion": "Ruta de acceso al recurso",
+          "nota": "Documenta el tramo del Terminal Zonal Las Mercedes de Juliaca al terminal zonal de Santa Lucía."
+        }
+      ]
+    }
+  ],
+  "accesosDocumentados": [
+    {
+      "id": "acceso-llachon",
+      "ciudadOrigenId": "puno",
+      "destinoId": "llachon",
+      "viaDestinoId": "capachica",
+      "nota": "La fuente documenta el acceso desde Puno vía Capachica en dos tramos. No acredita una salida directa de Puno a Llachón ni confirma el servicio actual.",
+      "fuentes": [
+        {
+          "entidad": "MINCETUR",
+          "titulo": "Comunidad de Llachón · Ficha 1449",
+          "url": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=1449",
+          "seccion": "Ruta de acceso al recurso"
+        }
+      ]
+    }
+  ]
+}
