@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buscarAccesos, buscarPuntos } from '../src/catalogo.js';
+import { buscarAccesos, buscarDestinos, buscarPuntos, normalizarBusqueda } from '../src/catalogo.js';
 
 const catalogo = JSON.parse(readFileSync(new URL('../src/data/catalogo.json', import.meta.url), 'utf8'));
 
@@ -64,4 +64,60 @@ test('Llachón nunca se infiere como salida directa; su acceso corresponde a Pun
   assert.ok(catalogo.destinos.some((destino) => destino.id === accesos[0].viaDestinoId));
   assert.equal(buscarAccesos(catalogo, { ciudadId: 'juliaca', destinoId: 'llachon' }).length, 0);
   assert.equal(buscarAccesos(catalogo).length, 0);
+});
+
+test('la búsqueda normaliza mayúsculas, tildes y espacios exteriores', () => {
+  assert.equal(normalizarBusqueda('  LLACHÓN  '), 'llachon');
+  assert.equal(normalizarBusqueda('Llachó\u0301n'), 'llachon');
+  for (const consulta of ['santa lucia', 'SANTA LUCÍA', '  Lucí  ']) {
+    const destinos = buscarDestinos(catalogo, { ciudadId: 'juliaca', consulta });
+    assert.deepEqual(destinos.map((destino) => destino.id), ['santa-lucia']);
+    assert.equal(destinos[0].puntos[0].id, 'juliaca-las-mercedes');
+  }
+});
+
+test('Juliaca + Lampa y coincidencia parcial devuelven Las Mercedes', () => {
+  for (const consulta of ['Lampa', 'LAM', 'ampa']) {
+    const [destino] = buscarDestinos(catalogo, { ciudadId: 'juliaca', consulta });
+    assert.equal(destino.id, 'lampa');
+    assert.deepEqual(destino.puntos.map((punto) => punto.id), ['juliaca-las-mercedes']);
+  }
+});
+
+test('Puno + Capachica devuelve el paradero de Lampa con Costanera', () => {
+  const [destino] = buscarDestinos(catalogo, { ciudadId: 'puno', consulta: 'cApAcHiCa' });
+  assert.equal(destino.id, 'capachica');
+  assert.deepEqual(destino.puntos.map((punto) => punto.id), ['puno-lampa-costanera']);
+});
+
+test('distingue destino desconocido de Llachón reconocido sin salida directa', () => {
+  assert.deepEqual(buscarDestinos(catalogo, { ciudadId: 'puno', consulta: 'Atlantis' }), []);
+  const [destino] = buscarDestinos(catalogo, { ciudadId: 'puno', consulta: 'Llachon' });
+  assert.equal(destino.nombre, 'Llachón');
+  assert.equal(destino.haySalidaDesdeCiudad, false);
+  assert.deepEqual(destino.puntos, []);
+  assert.equal(destino.accesos[0].viaDestinoId, 'capachica');
+  const [desdeJuliaca] = buscarDestinos(catalogo, { ciudadId: 'juliaca', consulta: 'Llachon' });
+  assert.deepEqual(desdeJuliaca.accesos, []);
+});
+
+test('para cada destino devuelve todos los puntos de la ciudad, sin mezclar ciudades', () => {
+  const ampliado = structuredClone(catalogo);
+  ampliado.puntosEmbarque.push({ ...ampliado.puntosEmbarque[1], id: 'otro-punto-juliaca' });
+  ampliado.salidasDirectas.push({ ...ampliado.salidasDirectas[1], id: 'otra-salida-lampa', puntoEmbarqueId: 'otro-punto-juliaca' });
+  const destinos = buscarDestinos(ampliado, { ciudadId: 'juliaca', consulta: 'a' });
+  const lampa = destinos.find((destino) => destino.id === 'lampa');
+  assert.deepEqual(lampa.puntos.map((punto) => punto.id), ['juliaca-las-mercedes', 'otro-punto-juliaca']);
+  for (const destino of destinos) {
+    for (const punto of destino.puntos) {
+      assert.equal(punto.ciudadId, 'juliaca');
+      assert.ok(punto.salidas.every((salida) => salida.destinoId === destino.id));
+    }
+  }
+});
+
+test('un filtro de tipo no convierte una salida existente en una salida ausente', () => {
+  const [destino] = buscarDestinos(catalogo, { ciudadId: 'juliaca', consulta: 'Lampa', tipo: 'paradero' });
+  assert.equal(destino.haySalidaDesdeCiudad, true);
+  assert.deepEqual(destino.puntos, []);
 });

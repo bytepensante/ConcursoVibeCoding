@@ -46,7 +46,11 @@ Las tres salidas tienen el estado **Documentado, pendiente de verificar en campo
 
 ## Interfaz inicial
 
-Diseño adaptable a celular, filtros por ciudad/destino/tipo, fuentes desplegables por salida, limpieza de filtros, estados sin resultados y catálogo de destinos. Seleccionar Llachón muestra su contexto de acceso y permite consultar el tramo a Capachica. La ilustración es decorativa y no representa un mapa ni coordenadas verificadas.
+Diseño adaptable a celular, selector de Puno o Juliaca y búsqueda por nombre completo o parcial, ignorando mayúsculas y tildes (por ejemplo, `Llachon`, `LLACHÓN` o `llach`). Los resultados se agrupan por destino y muestran todos los puntos de la ciudad elegida que tienen una salida directa registrada. Limpiar la búsqueda conserva la ciudad seleccionada.
+
+Se distingue **Destino no encontrado** de **No hay una salida directa registrada desde esta ciudad**. Llachón se reconoce en el catálogo y muestra su acceso documentado desde Puno vía Capachica, sin inferir una salida directa. Un filtro de tipo sin coincidencias tiene su propio mensaje.
+
+El botón **Ver punto y todos sus destinos** abre un detalle con el nombre, referencia para llegar y todas las salidas directas del punto, cada una con su estado y fuente cuando existe. El detalle de Las Mercedes muestra Lampa y Santa Lucía incluso al buscar solo Lampa. Puede cerrarse con el botón o la tecla Escape. La ilustración es decorativa y no representa un mapa ni coordenadas verificadas.
 
 Esta entrega cubre la base y los datos. No incluye horarios, tarifas, reservas, geolocalización ni validaciones de campo. Todo el catálogo se distribuye con la aplicación; no hay consultas a MINCETUR al usar los filtros.
 

@@ -954,6 +954,111 @@ summary:hover {
     transition:none!important
   }
 }
+.destination-field input {
+  width:100%;
+  min-height:50px;
+  padding:10px 14px;
+  font:inherit;
+  font-size:1rem;
+  color:#2a4741;
+  background:#fafcf9;
+  border:1px solid #d7e1d7;
+  border-radius:8px;
+}
+.destination-field input:focus-visible {
+  outline:3px solid #bf592f;
+  outline-offset:5px;
+}
+.destination-field input::placeholder {
+  color:#687b70;
+  opacity:1;
+}
+.destination-result + .destination-result {
+  margin-top:32px;
+}
+.destination-result-heading {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:6px 18px;
+  margin-bottom:16px;
+}
+.destination-result-heading h3 {
+  font-size:1.35rem;
+}
+.destination-result-heading p {
+  font-size:.875rem;
+  color:var(--muted);
+}
+.point-card .point-name {
+  font-size:1.25rem;
+  letter-spacing:-.35px;
+}
+.departure h5 {
+  margin:0;
+  line-height:1.2;
+  font-size:1rem;
+  font-weight:650;
+}
+.open-point {
+  margin-bottom:20px;
+  width:100%;
+}
+.destination-result .access-note {
+  margin-top:16px;
+}
+.source-unavailable {
+  font-size:.875rem;
+  color:var(--muted);
+  margin-top:10px;
+}
+dialog {
+  width:min(640px,calc(100% - 32px));
+  max-height:calc(100dvh - 32px);
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#f8faf8;
+  color:var(--green);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+dialog::backdrop {
+  background:#102b29a6;
+}
+body:has(dialog[open]) {
+  overflow:hidden;
+}
+.dialog-toolbar {
+  display:flex;
+  justify-content:flex-end;
+  margin-bottom:20px;
+}
+#point-detail-title {
+  margin-top:12px;
+  font-size:1.65rem;
+  letter-spacing:-.6px;
+}
+.detail-reference,.detail-departures {
+  border-top:1px solid var(--line);
+  padding-top:20px;
+  margin-top:24px;
+}
+.detail-reference h3,.detail-departures>h3 {
+  font-size:1.0625rem;
+  margin-bottom:10px;
+}
+.detail-caption {
+  color:var(--muted);
+  font-size:.875rem;
+  margin-bottom:20px;
+}
+@media(max-width:700px) {
+  dialog {padding:20px}
+  #point-detail-title {font-size:1.4rem}
+  .destination-result-heading {display:block}
+  .destination-result-heading p {margin-top:7px}
+}
 .local-preview-help {
   margin-top:24px;
   padding:20px;

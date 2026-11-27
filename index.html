@@ -49,11 +49,11 @@
 
       <section id="buscador" class="search-panel wrapper" aria-label="Buscar puntos de embarque">
         <form id="search-form">
-          <div class="field"><label for="origin">¿Desde dónde sales?</label><div class="select-wrap"><select id="origin" name="origin"><option value="">Puno y Juliaca</option><option value="puno">Puno</option><option value="juliaca">Juliaca</option></select></div></div>
-          <div class="field destination-field"><label for="destination">¿A dónde quieres ir?</label><div class="select-wrap"><select id="destination" name="destination"><option value="">Todos los destinos</option></select></div></div>
+          <div class="field"><label for="origin">¿Desde dónde sales?</label><div class="select-wrap"><select id="origin" name="origin"><option value="puno">Puno</option><option value="juliaca">Juliaca</option></select></div></div>
+          <div class="field destination-field"><label for="destination">¿A dónde quieres ir?</label><input id="destination" name="destination" type="search" placeholder="Escribe un destino, p. ej. Capachica" aria-describedby="search-help" autocomplete="off" /></div>
           <button class="primary-button" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Buscar paradero</button>
         </form>
-        <p class="search-caption">Viajes dentro de la región Puno. Elige un destino para encontrar tu punto de salida.</p>
+        <p class="search-caption" id="search-help">Escribe todo el nombre o una parte. Puedes buscar sin tildes y con mayúsculas o minúsculas.</p>
       </section>
 
       <div class="content wrapper">
@@ -61,7 +61,7 @@
         <section id="resultados" class="results-section" aria-labelledby="results-title">
           <div class="section-heading"><div><p class="eyebrow">ENCUENTRA TU PUNTO DE PARTIDA</p><h2 id="results-title">Puntos de embarque</h2></div><p id="result-count" role="status" aria-live="polite" aria-atomic="true"></p></div>
           <div class="filter-bar" role="group" aria-label="Tipo de punto de embarque"><button type="button" class="filter active" data-type="" aria-pressed="true">Todos</button><button type="button" class="filter" data-type="terminal_zonal" aria-pressed="false">Terminales zonales</button><button type="button" class="filter" data-type="paradero" aria-pressed="false">Paraderos</button><button type="button" id="reset-filters" class="reset-button" hidden>Limpiar filtros</button></div>
-          <div id="results" class="point-grid"></div>
+          <div id="results" class="destination-results"></div>
           <p class="catalog-footnote">Ubicaciones precisas pendientes. No mostramos pines hasta confirmar las coordenadas.</p>
         </section>
 
@@ -71,6 +71,10 @@
       </div>
     </main>
     <footer class="site-footer wrapper"><a class="brand footer-brand" href="./">rumbo<span class="brand-region">puno</span></a><p>Una región, muchos caminos.</p><span>Catálogo inicial · Puno, Perú</span></footer>
+    <dialog id="point-detail" aria-labelledby="point-detail-title">
+      <form method="dialog" class="dialog-toolbar"><button type="submit" class="secondary-button" autofocus>Cerrar detalle</button></form>
+      <div id="point-detail-content"></div>
+    </dialog>
     <noscript><p class="wrapper">Activa JavaScript para consultar el catálogo local de puntos de embarque.</p></noscript>
     <script>
       if (window.location.protocol === 'file:') {

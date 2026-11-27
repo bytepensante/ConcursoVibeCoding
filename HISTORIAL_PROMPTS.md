@@ -40,7 +40,7 @@ Crea una pantalla inicial adaptada a celular y verifica que el proyecto arranca 
 Crea HISTORIAL_PROMPTS.md con las herramientas de IA y los skills realmente utilizados. Guarda el texto completo de este mensaje como Prompt 01. Haz commits únicamente dentro del horario oficial del concurso, de 1:30 p. m. a 4:00 p. m., hora de Perú.
 ```
 
-## Prompt 02
+## Incidencia de CSS — seguimiento del Prompt 01
 
 ```text
 No esta funcionando el css
@@ -54,3 +54,34 @@ No esta funcionando el css
 - Se ejecutaron `npm run build` y `npm test`: compilación correcta y cinco pruebas aprobadas.
 - Se abrió `http://127.0.0.1:5173/` y se comprobó visualmente la interfaz con estilos y el catálogo cargado. Se dejó la vista local abierta con Vite en ejecución para continuar la revisión del usuario.
 - Se usaron las mismas herramientas de Codex y el navegador integrado descritos arriba; no se incorporaron otros skills ni herramientas de IA.
+
+## Prompt 02
+
+Texto completo recibido, conservando los caracteres de escape del mensaje:
+
+```text
+Continúa Rumbo Puno en el mismo proyecto. Implementa el selector de ciudad de salida y el buscador de destinos. La búsqueda debe aceptar coincidencias parciales e ignorar mayúsculas y tildes. Para cada destino, muestra todos los puntos de la ciudad elegida con una salida directa registrada.\
+\
+Al abrir un resultado, muestra el nombre del punto de embarque, la referencia para llegar y su lista de destinos. Cada salida debe mostrar su estado y su fuente cuando exista. Distingue entre “Destino no encontrado” y “No hay una salida directa registrada desde esta ciudad”.\
+\
+Comprueba estos casos: Juliaca + Lampa devuelve Las Mercedes; Puno + Capachica devuelve el paradero del Jr. Lampa con Av. Costanera; Puno + “Llachon” reconoce Llachón y explica que no hay salida directa registrada. En este último caso puedes mostrar el recorrido vía Capachica como referencia documentada.\
+\
+Verifica el buscador en una pantalla de celular y guarda este mensaje íntegro como Prompt 02 en HISTORIAL_PROMPTS.md.
+```
+
+### Implementación
+
+- Selector de ciudad de salida (Puno o Juliaca), búsqueda de texto parcial que normaliza mayúsculas, tildes y espacios exteriores, y resultados agrupados por destino.
+- Cada destino muestra todos los puntos de la ciudad seleccionada con salida directa registrada. Se distingue un destino desconocido, un destino sin salida directa desde la ciudad y un filtro de tipo sin puntos.
+- El detalle de un punto muestra su nombre, referencia y todos sus destinos con estado y fuente por salida. No depende del término buscado.
+- Se conserva el acceso a Llachón vía Capachica como referencia documental, separado de las salidas directas.
+- Herramientas y skills: los mismos ya descritos en este historial. Sin subagentes, generación de imágenes ni nuevas consultas externas de datos.
+
+### Verificación del Prompt 02
+
+- `npm test`: 11 pruebas aprobadas, incluyendo coincidencia parcial, normalización, los tres casos solicitados y múltiples puntos por destino sin mezclar ciudades.
+- `npm run build`: compilación correcta.
+- Navegador integrado con viewport de **390 × 844**: Juliaca + `Lampa` devuelve Las Mercedes; Puno + `cApAcHiCa` devuelve el paradero del Jr. Lampa con Av. Costanera; Puno + `Llachon` reconoce Llachón, muestra que no hay salida directa registrada desde esa ciudad y ofrece la referencia vía Capachica con ficha 1449.
+- Se comprobó además `Atlantis` → **Destino no encontrado** y Juliaca + `  LAM  ` → Lampa / Las Mercedes.
+- El detalle de Las Mercedes muestra la referencia, Lampa con ficha 11786 y Santa Lucía con ficha 2771, con sus estados. Se verificaron el cierre con Escape y el enfoque del botón de cierre.
+- La vista móvil y el diálogo no presentan desbordamiento horizontal. No se registraron errores de consola durante la comprobación.
