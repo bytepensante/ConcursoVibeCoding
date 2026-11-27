@@ -144,3 +144,38 @@ Guarda este mensaje íntegro como Prompt 04. Comprueba que HISTORIAL_PROMPTS.md 
 - Corrección comprobada en celular y escritorio: Lampa indica **Sin salida directa registrada desde Puno** al elegir Puno y **1 punto con salida directa desde Juliaca** al elegir Juliaca. El buscador y la ficha de Las Mercedes siguen funcionando tras la corrección.
 - Auditoría literal del historial: se compararon los cuatro mensajes completos y la corrección **No esta funcionando el css** con los textos originales, normalizando solo los saltos de línea CRLF/LF. Los cinco textos coinciden; los encabezados Prompt 01–04 aparecen una sola vez. Se verificaron las secciones de herramientas y skills frente a lo realmente usado en esta conversación.
 - Pendientes conservados: coordenadas de los dos puntos y sus fuentes geográficas, dirección/entrada precisa de Las Mercedes, verificación de campo y operación actual de las tres salidas, horarios, frecuencias, tarifas y operadores. El acceso a Llachón vía Capachica sigue siendo una referencia documental, no una salida directa ni un servicio confirmado.
+
+## Prompt 05
+
+Texto completo recibido, conservando los caracteres de escape del mensaje:
+
+```text
+Continúa Rumbo Puno. Agrega puntos de referencia en el mapa para cada paradero, terminal zonal o lugar de salida de colectivos del catálogo de Puno y Juliaca.\
+\
+1\. Permite asociar una o varias referencias a cada punto de embarque, como un cruce de calles, un mercado, una plaza o una entrada. Guarda el nombre, una descripción breve, la fuente y las coordenadas cuando estén documentadas.\
+2\. Al seleccionar un punto desde el buscador o el mapa, muestra sus referencias en la ficha. Si una referencia tiene coordenadas documentadas, dibuja un marcador con su nombre y un ícono distinto al del punto de embarque. Al tocarlo, muestra la descripción y a qué paradero ayuda a llegar.\
+3\. Si una referencia solo tiene una descripción, muéstrala en la ficha sin colocar un marcador aproximado. Si falta información, muestra “Referencia pendiente de confirmar”. Los puntos simulados de la demo deben seguir identificados como simulados.\
+4\. Para la salida hacia Capachica, usa el cruce del Jr. Lampa con la Av. Costanera como referencia documentada. Para Las Mercedes, usa las referencias respaldadas por el catálogo y conserva el acceso preciso como pendiente mientras no se confirme.\
+5\. Verifica en celular y escritorio que al cambiar de paradero o de ciudad se actualicen las referencias, que el mapa distinga los dos tipos de marcadores y que las referencias escritas sigan visibles cuando el mapa no cargue.\
+\
+Ejecuta las pruebas existentes y npm run build. Guarda este mensaje íntegro como Prompt 05 en HISTORIAL_PROMPTS.md e indica qué referencias quedaron ubicadas en el mapa y cuáles solo tienen descripción.
+```
+
+### Implementación del Prompt 05
+
+- Cada punto conserva un arreglo `referencias` con ID, nombre, descripción, fuentes, estado de la referencia, coordenadas, estado de coordenadas y fuentes geográficas separadas.
+- La ficha compartida y el panel bajo el mapa muestran las referencias del punto seleccionado. Sin datos suficientes se muestra **Referencia pendiente de confirmar**. Las referencias con solo texto no reciben coordenadas ni pines aproximados.
+- El mapa distingue el punto de embarque y la referencia ◆ con nombre visible. Tocar una referencia abre su descripción y el nombre del punto al que ayuda a llegar, con acceso a la ficha.
+- Referencias documentadas: cruce Jr. Lampa con Av. Costanera (ficha 1449), solo descripción; identificación de Las Mercedes en Juliaca (fichas 11786 y 2771), acceso preciso pendiente. Ninguna tiene coordenadas documentadas.
+- La demo separada agrega cruces ficticios de Puno y Juliaca con marcadores simulados ◆ y una entrada ficticia en Puno descrita sin coordenadas. Requiere activar explícitamente la demo; no modifica el catálogo documentado.
+- Herramientas y skills: los mismos ya registrados. Sin consultas nuevas de fuentes, sin subagentes ni generación de imágenes; se reutilizó únicamente el sustento documental ya aportado al catálogo.
+
+### Verificación del Prompt 05
+
+- `npm test`: **21 pruebas aprobadas**, incluidas las 15 existentes. Nuevas comprobaciones: asociaciones y fuentes, cruce 1449, acceso pendiente de Las Mercedes, validación estricta de coordenadas documentadas, referencias múltiples y separación por ciudad/demo.
+- `npm run build`: **compilación correcta**.
+- Celular **390 × 844** y escritorio **1440 × 1000**: apertura de fichas con referencias desde lista y mapa; leyenda y tipos de marcador distintos; nombre visible de referencia, descripción, asociación al punto y botón de regreso a su ficha.
+- Cambio de punto en Juliaca: al pasar del ejemplo simulado a Las Mercedes desaparece el marcador de referencia anterior y se sustituye el texto por la referencia pendiente del terminal. Cambio de ciudad: se limpia la selección anterior y se muestran exclusivamente las referencias del nuevo punto seleccionado.
+- Se comprobó el ejemplo de Puno con dos referencias: cruce con marcador simulado y entrada con solo descripción. El cruce documental de Lampa con Costanera no recibió marcador.
+- Con fallo real de las imágenes del mapa base (`?probarMapaSinBase=1` en desarrollo), se verificaron en ambas pantallas las referencias escritas del cruce y de Las Mercedes en sus fichas y en el panel bajo el mapa. También funcionó el popup de la referencia simulada sin teselas.
+- Resultado geográfico: **ninguna referencia documental ubicada**. Solo descripción: cruce Jr. Lampa / Av. Costanera y Terminal Las Mercedes en Juliaca (acceso preciso pendiente). En el mapa, únicamente tras activar la demo: dos cruces ficticios identificados como simulados. La entrada de ejemplo de Puno queda solo escrita.

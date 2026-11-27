@@ -10,6 +10,30 @@
       "referencia": "Ejemplo ficticio para probar el mapa. No uses este punto como referencia para viajar.",
       "coordenadas": { "latitud": -15.837, "longitud": -70.023 },
       "fuentesCoordenadas": [],
+      "referencias": [
+        {
+          "id": "demo-cruce-puno",
+          "nombre": "Cruce de ejemplo en Puno · Simulado",
+          "descripcion": "Cruce ficticio que ayuda a identificar el punto de ejemplo en Puno. No corresponde a un acceso real.",
+          "simulado": true,
+          "estado": "simulado",
+          "fuentes": [],
+          "coordenadas": { "latitud": -15.8362, "longitud": -70.022 },
+          "estadoCoordenadas": "simuladas",
+          "fuentesCoordenadas": []
+        },
+        {
+          "id": "demo-entrada-puno",
+          "nombre": "Entrada de ejemplo · Simulada",
+          "descripcion": "Entrada ficticia descrita solo para demostrar varias referencias por punto. No tiene coordenadas ni marcador.",
+          "simulado": true,
+          "estado": "simulado",
+          "fuentes": [],
+          "coordenadas": null,
+          "estadoCoordenadas": "pendientes",
+          "fuentesCoordenadas": []
+        }
+      ],
       "salidas": [
         { "id": "demo-salida-puno", "destinoNombre": "Destino de ejemplo · Simulado", "estadoVerificacion": "Simulado: no representa un servicio real", "fuentes": [] }
       ]
@@ -23,6 +47,19 @@
       "referencia": "Ejemplo ficticio para probar el mapa. No uses este punto como referencia para viajar.",
       "coordenadas": { "latitud": -15.497, "longitud": -70.136 },
       "fuentesCoordenadas": [],
+      "referencias": [
+        {
+          "id": "demo-cruce-juliaca",
+          "nombre": "Cruce de ejemplo en Juliaca · Simulado",
+          "descripcion": "Cruce ficticio que ayuda a identificar el punto de ejemplo en Juliaca. No corresponde al acceso de Las Mercedes ni a un lugar real.",
+          "simulado": true,
+          "estado": "simulado",
+          "fuentes": [],
+          "coordenadas": { "latitud": -15.4962, "longitud": -70.135 },
+          "estadoCoordenadas": "simuladas",
+          "fuentesCoordenadas": []
+        }
+      ],
       "salidas": [
         { "id": "demo-salida-juliaca", "destinoNombre": "Destino de ejemplo · Simulado", "estadoVerificacion": "Simulado: no representa un servicio real", "fuentes": [] }
       ]

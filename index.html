@@ -73,11 +73,13 @@
             <h3 id="map-title">Mapa de Puno</h3>
             <p class="map-caption">El mapa muestra los puntos ubicados de la ciudad elegida. El buscador filtra la lista. El centro de la vista es aproximado; no representa un paradero.</p>
             <p id="map-summary" class="map-summary"></p>
+            <div class="map-legend" aria-label="Leyenda del mapa"><span><b aria-hidden="true">●</b> Punto de embarque (S: simulado)</span><span><b class="reference-symbol" aria-hidden="true">◆</b> Referencia para llegar</span></div>
             <p id="map-status" class="map-status" role="status" aria-live="polite">Abre la vista de mapa para cargarla.</p>
             <div id="map" aria-label="Mapa interactivo de puntos de embarque"></div>
             <p class="map-credit">Mapa base: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Colaboradores de OpenStreetMap</a> · <a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a></p>
             <div class="map-actions"><button type="button" id="retry-map" class="secondary-button">Reintentar mapa base</button><button type="button" id="back-to-list" class="secondary-button">Volver a la lista</button></div>
             <div id="map-pending"></div>
+            <div id="map-reference-panel" aria-live="polite"><p>Selecciona un punto para consultar sus referencias.</p></div>
           </section>
           <p class="catalog-footnote">Los puntos sin coordenadas siguen disponibles en la lista. No se les asignan pines aproximados.</p>
         </section>

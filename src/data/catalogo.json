@@ -13,7 +13,26 @@
       "tipo": "paradero",
       "referencia": "Intersección del Jr. Lampa con la Av. Costanera, Puno.",
       "coordenadas": null,
-      "fuentesCoordenadas": []
+      "fuentesCoordenadas": [],
+      "referencias": [
+        {
+          "id": "cruce-lampa-costanera",
+          "nombre": "Cruce del Jr. Lampa con la Av. Costanera",
+          "descripcion": "La ficha de acceso a Llachón cita este cruce en Puno como referencia del paradero de combis hacia Capachica. Falta confirmar su ubicación precisa en campo.",
+          "estado": "descripcion_documentada",
+          "fuentes": [
+            {
+              "entidad": "MINCETUR",
+              "titulo": "Comunidad de Llachón · Ficha 1449",
+              "url": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=1449",
+              "seccion": "Ruta de acceso al recurso"
+            }
+          ],
+          "coordenadas": null,
+          "estadoCoordenadas": "pendientes",
+          "fuentesCoordenadas": []
+        }
+      ]
     },
     {
       "id": "juliaca-las-mercedes",
@@ -22,7 +41,32 @@
       "tipo": "terminal_zonal",
       "referencia": "Juliaca. Dirección precisa pendiente de confirmar.",
       "coordenadas": null,
-      "fuentesCoordenadas": []
+      "fuentesCoordenadas": [],
+      "referencias": [
+        {
+          "id": "referencia-las-mercedes",
+          "nombre": "Terminal Zonal Las Mercedes en Juliaca",
+          "descripcion": "Las fichas identifican el Terminal Zonal Las Mercedes de Juliaca como lugar de salida hacia Lampa y Santa Lucía. El catálogo no respalda un cruce, mercado, plaza ni entrada precisos para llegar.",
+          "estado": "pendiente",
+          "fuentes": [
+            {
+              "entidad": "MINCETUR",
+              "titulo": "Criadero de chinchillas · Ficha 11786",
+              "url": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=11786",
+              "seccion": "Ruta de acceso al recurso"
+            },
+            {
+              "entidad": "MINCETUR",
+              "titulo": "Laguna Lagunillas · Ficha 2771",
+              "url": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2771",
+              "seccion": "Ruta de acceso al recurso"
+            }
+          ],
+          "coordenadas": null,
+          "estadoCoordenadas": "pendientes",
+          "fuentesCoordenadas": []
+        }
+      ]
     }
   ],
   "destinos": [

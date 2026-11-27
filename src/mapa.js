@@ -1,6 +1,7 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { tieneCoordenadas } from './ubicaciones.js';
+import { referenciasUbicables } from './referencias.js';
 
 // Centros aproximados para encuadrar la ciudad; no son ubicaciones de embarque.
 const centros = { puno: [-15.8402, -70.0219], juliaca: [-15.4997, -70.1333] };
@@ -9,7 +10,9 @@ export function crearMapa({ elemento, estado, abrirPunto, probarFallo = false })
   const mapa = L.map(elemento, { scrollWheelZoom: false, attributionControl: true, zoomControl: false });
   L.control.zoom({ position: 'topleft', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(mapa);
   const capaMarcadores = L.layerGroup().addTo(mapa);
+  const capaReferencias = L.layerGroup().addTo(mapa);
   const marcadores = new Map();
+  let puntosActuales = new Map();
   let ciudadActual;
   let ultimoPunto;
   let timeoutCarga;
@@ -48,9 +51,11 @@ export function crearMapa({ elemento, estado, abrirPunto, probarFallo = false })
   });
   base.addTo(mapa);
 
-  function actualizar(ciudadId, puntos) {
+  function actualizar(ciudadId, puntos, seleccionado = null) {
     capaMarcadores.clearLayers();
+    capaReferencias.clearLayers();
     marcadores.clear();
+    puntosActuales = new Map(puntos.map((punto) => [punto.id, punto]));
     for (const punto of puntos.filter(tieneCoordenadas)) {
       const icono = L.divIcon({
         className: `rumbo-marker${punto.simulado ? ' rumbo-marker-demo' : ''}`,
@@ -67,18 +72,52 @@ export function crearMapa({ elemento, estado, abrirPunto, probarFallo = false })
       ultimoPunto = null;
       mapa.setView(centros[ciudadId], 13, { animate: false });
     }
-    if (ultimoPunto && !marcadores.has(ultimoPunto)) {
-      ultimoPunto = null;
+    const seleccionAnterior = ultimoPunto;
+    ultimoPunto = puntosActuales.has(seleccionado) ? seleccionado : null;
+    if (!ultimoPunto && seleccionAnterior) {
       mapa.setView(centros[ciudadId], 13, { animate: false });
     }
-    if (ultimoPunto && marcadores.has(ultimoPunto)) enfocar(ultimoPunto);
+    if (ultimoPunto) enfocar(ultimoPunto);
   }
 
   function enfocar(id) {
-    const marcador = marcadores.get(id);
-    if (!marcador) return;
+    const punto = puntosActuales.get(id);
+    if (!punto) return;
     ultimoPunto = id;
-    mapa.setView(marcador.getLatLng(), 16, { animate: false });
+    capaReferencias.clearLayers();
+    const referencias = referenciasUbicables(punto);
+    for (const referencia of referencias) {
+      const etiqueta = document.createElement('span');
+      etiqueta.textContent = referencia.nombre;
+      const contenido = document.createElement('div');
+      const titulo = document.createElement('h3');
+      titulo.textContent = referencia.nombre;
+      const descripcion = document.createElement('p');
+      descripcion.textContent = referencia.descripcion || 'Referencia pendiente de confirmar';
+      const ayuda = document.createElement('p');
+      ayuda.textContent = `Ayuda a llegar a: ${punto.nombre}`;
+      contenido.append(titulo, descripcion, ayuda);
+      if (punto.simulado) {
+        const aviso = document.createElement('strong');
+        aviso.textContent = 'Referencia simulada. No usar para viajar.';
+        contenido.append(aviso);
+      }
+      const boton = document.createElement('button');
+      boton.type = 'button';
+      boton.className = 'secondary-button';
+      boton.textContent = 'Ver ficha del punto';
+      boton.addEventListener('click', () => abrirPunto(punto.id));
+      contenido.append(boton);
+      L.marker([referencia.coordenadas.latitud, referencia.coordenadas.longitud], {
+        icon: L.divIcon({ className: `reference-marker${punto.simulado ? ' reference-marker-demo' : ''}`, html: '<span aria-hidden="true">◆</span>', iconSize: [32, 32], iconAnchor: [16, 16] }),
+        title: `Referencia: ${referencia.nombre}`, alt: `Referencia: ${referencia.nombre}`, keyboard: true,
+      }).bindTooltip(etiqueta, { permanent: true, direction: 'top', offset: [0, -16], className: 'reference-tooltip' })
+        .bindPopup(contenido, { maxWidth: 260, minWidth: 180 }).addTo(capaReferencias);
+    }
+    const marcador = marcadores.get(id);
+    if (marcador) mapa.setView(marcador.getLatLng(), 16, { animate: false });
+    else if (referencias.length) mapa.fitBounds(L.latLngBounds(referencias.map((referencia) => [referencia.coordenadas.latitud, referencia.coordenadas.longitud])), { padding: [40, 40], maxZoom: 16, animate: false });
+    else mapa.setView(centros[ciudadActual], 13, { animate: false });
     // Señal de selección visible y accesible, útil también sin teselas.
     for (const [puntoId, item] of marcadores) item.getElement()?.classList.toggle('marker-selected', puntoId === id);
   }

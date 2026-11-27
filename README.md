@@ -33,6 +33,7 @@ index.html                    Pantalla y estructura accesible
 src/main.js                   Buscador, fichas y alternancia de vistas
 src/catalogo.js               Consultas y normalización de nombres
 src/ubicaciones.js            Validación y separación de ubicaciones
+src/referencias.js            Referencias y requisitos para dibujar sus marcadores
 src/mapa.js                   Leaflet, marcadores y fallos del mapa base
 src/style.css                 Estilos adaptables a celular y escritorio
 src/data/catalogo.json        Registros documentados
@@ -48,6 +49,7 @@ El catálogo está en `src/data/catalogo.json`:
 - `ciudadesSalida`: Puno y Juliaca.
 - `puntosEmbarque`: ubicación de embarque, ciudad, tipo y referencia. `coordenadas: null` significa ubicación precisa desconocida; nunca se sustituye por `0,0` ni por un centro urbano.
 - Las coordenadas conocidas usan `{ "latitud": número, "longitud": número }` y `fuentesCoordenadas` conserva su procedencia, separada de las fuentes de las salidas. Los dos puntos iniciales permanecen sin coordenadas: no se pudo comprobar su posición precisa.
+- Cada punto admite varias `referencias`: `{ id, nombre, descripcion, estado, fuentes, coordenadas, estadoCoordenadas, fuentesCoordenadas }`. `fuentes` respalda la descripción; `fuentesCoordenadas` respalda la posición. Solo se dibuja una referencia real con coordenadas válidas, estado `documentadas` y fuente geográfica. Una descripción documental no basta para ubicarla.
 - `destinos`: localidades de destino, independientes de los puntos de embarque.
 - `salidasDirectas`: relación entre `puntoEmbarqueId` y `destinoId`. Un punto puede tener varios destinos y un destino varios puntos. Cada salida tiene sus propias fuentes, estado y fecha de verificación en campo (actualmente `null`). No representa una hora de salida.
 - `accesosDocumentados`: contexto de acceso con tramo intermedio, separado de las salidas directas. No alimenta el listado de servicios directos.
@@ -97,6 +99,20 @@ No incluye horarios, tarifas, reservas, ubicación del usuario ni validaciones d
 
 Para reproducir un fallo de teselas **solo en desarrollo**, abre `http://127.0.0.1:5173/?probarMapaSinBase=1`. La capa solicita imágenes locales inexistentes para disparar los eventos reales de error de Leaflet. Activa la demo, prueba un marcador, vuelve a Lista, busca Lampa desde Juliaca y abre Las Mercedes. Este parámetro no cambia la capa de producción. No se simula una verificación geográfica.
 
+## Referencias para llegar
+
+La ficha y el panel bajo el mapa muestran las referencias del punto seleccionado. Al cambiar de punto o ciudad se sustituyen, evitando mostrar referencias del punto anterior. Los marcadores de referencia son cuadrados con **◆**, distintos del pin de embarque; llevan el nombre visible. Al tocarlos aparece su descripción, el punto al que ayudan a llegar y el botón para abrir su ficha. Una referencia incompleta muestra **Referencia pendiente de confirmar**. Las referencias escritas permanecen disponibles cuando falla el mapa base.
+
+| Punto | Referencia | Sustento | Ubicación |
+| --- | --- | --- | --- |
+| Paradero hacia Capachica, Puno | Cruce del Jr. Lampa con Av. Costanera | MINCETUR 1449 | Solo descripción documentada; sin coordenadas ni marcador |
+| Las Mercedes, Juliaca | Identificación del Terminal Zonal Las Mercedes en Juliaca | MINCETUR 11786 y 2771 | Descripción del lugar de salida; referencia de acceso precisa pendiente; sin marcador |
+| Demo Puno | Cruce de ejemplo · Simulado | Ficticio, sin fuente geográfica | Marcador ◆ solo al activar la demo y seleccionar el punto |
+| Demo Juliaca | Cruce de ejemplo · Simulado | Ficticio, sin fuente geográfica | Marcador ◆ solo al activar la demo y seleccionar el punto |
+| Demo Puno | Entrada de ejemplo · Simulada | Ficticio | Solo descripción, sin marcador |
+
+No se añadieron mercados, plazas ni entradas reales que no estuvieran respaldados por el catálogo. No hay referencias reales con ubicación precisa confirmada en esta entrega.
+
 ## Guion breve para la demo (3 minutos)
 
 1. **Buscar dónde embarcar: Juliaca → Lampa.** Selecciona Juliaca, escribe `LAM` y pulsa **Buscar paradero**. Explica que la coincidencia parcial devuelve el Terminal Zonal Las Mercedes. Abre **Ver punto y todos sus destinos**: muestra la referencia pendiente, Lampa y Santa Lucía con su estado y su fuente propia. Cierra la ficha.
@@ -113,4 +129,4 @@ La revisión corrigió los resúmenes de las tarjetas del catálogo para que ind
 
 ## Historial y commits
 
-`HISTORIAL_PROMPTS.md` conserva íntegros los prompts 01–04, el mensaje de corrección del CSS, las herramientas de IA y los skills usados realmente. Los commits se deben realizar únicamente de **13:30 a 16:00, zona `America/Lima` (Perú)**. Comprueba la hora inmediatamente antes de cada commit; fuera de esa franja, deja los cambios sin commit.
+`HISTORIAL_PROMPTS.md` conserva íntegros los prompts 01–05, el mensaje de corrección del CSS, las herramientas de IA y los skills usados realmente. Los commits se deben realizar únicamente de **13:30 a 16:00, zona `America/Lima` (Perú)**. Comprueba la hora inmediatamente antes de cada commit; fuera de esa franja, deja los cambios sin commit.

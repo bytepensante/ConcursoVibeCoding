@@ -1194,6 +1194,76 @@ body:has(dialog[open]) {
   .view-switch {width:100%}
   .view-switch button {flex:1}
 }
+.point-references {
+  margin-top:24px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+}
+.point-references>h3 {
+  font-size:1.0625rem;
+  margin-bottom:16px;
+}
+.reference-card {
+  border-left:3px solid #7770a0;
+  padding-left:14px;
+  margin-block:18px;
+  overflow-wrap:anywhere;
+}
+.reference-card h4 {
+  font-size:1rem;
+  margin-bottom:8px;
+}
+.reference-card>p {
+  margin-block:8px;
+}
+.reference-location,.reference-pending {
+  font-size:.875rem;
+  color:#775b32;
+}
+.map-legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 20px;
+  font-size:.875rem;
+  margin-bottom:16px;
+}
+.reference-symbol {
+  color:#65518b;
+}
+.reference-marker span {
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  border:3px solid #65518b;
+  border-radius:5px;
+  background:white;
+  color:#65518b;
+  box-shadow:0 2px 6px #173e3070;
+  font-size:18px;
+}
+.reference-marker-demo span {
+  border-style:dashed;
+}
+.reference-marker:focus-visible {
+  outline:3px solid #bf592f;
+  outline-offset:4px;
+}
+.reference-tooltip {
+  max-width:180px;
+  white-space:normal;
+  font-size:.8125rem;
+}
+.leaflet-popup-content h3 {
+  font-size:1rem;
+  line-height:1.4;
+}
+.leaflet-popup-content .secondary-button {
+  margin-top:12px;
+}
+#map-reference-panel {
+  margin-top:24px;
+}
 .local-preview-help {
   margin-top:24px;
   padding:20px;
