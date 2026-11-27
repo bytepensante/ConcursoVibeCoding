@@ -5,8 +5,8 @@ export function tieneCoordenadas(punto) {
     && Number.isFinite(coordenadas.longitud) && Math.abs(coordenadas.longitud) <= 180;
 }
 
-export function puntosDeCiudad(puntos, ciudadId) {
-  return puntos.filter((punto) => punto.ciudadId === ciudadId);
+export function puntosDeCiudad(puntos, ciudadId = '') {
+  return puntos.filter((punto) => !ciudadId || punto.ciudadId === ciudadId);
 }
 
 export function separarUbicaciones(puntos, ciudadId) {

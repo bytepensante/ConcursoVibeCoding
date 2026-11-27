@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="./src/style.css" />
     <title>Rumbo Puno · Encuentra dónde embarcar</title>
   </head>
-  <body>
+  <body class="regional-home map-view">
     <a class="skip-link" href="#buscador">Ir al buscador</a>
     <header class="site-header wrapper">
       <a class="brand" href="./" aria-label="Rumbo Puno, inicio"><span class="brand-icon" aria-hidden="true">r<span>•</span></span><span>rumbo<span class="brand-region">puno</span></span></a>
@@ -26,7 +26,7 @@
       <section class="hero wrapper" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow"><span></span> TRANSPORTE LOCAL · REGIÓN PUNO</p>
-          <h1 id="hero-title">Tu próximo destino.<br /><em>El paradero correcto.</em></h1>
+          <h1 id="hero-title">Encuentra dónde embarcar en Puno</h1>
           <p class="hero-description">Encuentra dónde embarcar para viajar por nuestra región. Terminales zonales y pequeños paraderos, en un solo lugar.</p>
           <div class="hero-meta"><span>Salidas desde <strong>Puno y Juliaca</strong></span><span class="edition">Catálogo inicial</span></div>
         </div>
@@ -49,7 +49,7 @@
 
       <section id="buscador" class="search-panel wrapper" aria-label="Buscar puntos de embarque">
         <form id="search-form">
-          <div class="field"><label for="origin">¿Desde dónde sales?</label><div class="select-wrap"><select id="origin" name="origin"><option value="puno">Puno</option><option value="juliaca">Juliaca</option></select></div></div>
+          <div class="field"><label for="origin">¿Desde dónde sales?</label><div class="select-wrap"><select id="origin" name="origin"><option value="">Todas las ciudades</option><option value="puno">Puno</option><option value="juliaca">Juliaca</option></select></div></div>
           <div class="field destination-field"><label for="destination">¿A dónde quieres ir?</label><input id="destination" name="destination" type="search" placeholder="Escribe un destino, p. ej. Capachica" aria-describedby="search-help" autocomplete="off" /></div>
           <button class="primary-button" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Buscar paradero</button>
         </form>
@@ -62,20 +62,20 @@
           <div class="section-heading"><div><p class="eyebrow">ENCUENTRA TU PUNTO DE PARTIDA</p><h2 id="results-title">Puntos de embarque</h2></div><p id="result-count" role="status" aria-live="polite" aria-atomic="true"></p></div>
           <div class="filter-bar" role="group" aria-label="Tipo de punto de embarque"><button type="button" class="filter active" data-type="" aria-pressed="true">Todos</button><button type="button" class="filter" data-type="terminal_zonal" aria-pressed="false">Terminales zonales</button><button type="button" class="filter" data-type="paradero" aria-pressed="false">Paraderos</button><button type="button" id="reset-filters" class="reset-button" hidden>Limpiar filtros</button></div>
           <div class="view-toolbar">
-            <div class="view-switch" role="group" aria-label="Vista de puntos de embarque"><button type="button" id="show-list" aria-pressed="true" aria-controls="list-panel">Lista</button><button type="button" id="show-map" aria-pressed="false" aria-controls="map-panel">Mapa</button></div>
+            <div class="view-switch" role="group" aria-label="Vista de puntos de embarque"><button type="button" id="show-list" aria-pressed="false" aria-controls="list-panel">Lista</button><button type="button" id="show-map" aria-pressed="true" aria-controls="map-panel">Mapa</button></div>
             <label class="demo-toggle"><input type="checkbox" id="show-demo" /> Mostrar puntos simulados (solo demo)</label>
           </div>
-          <div id="list-panel">
+          <div id="list-panel" hidden>
             <div id="results" class="destination-results"></div>
             <section id="demo-list" class="demo-section" aria-label="Demostración separada del catálogo" hidden></section>
           </div>
-          <section id="map-panel" aria-labelledby="map-title" hidden>
-            <h3 id="map-title">Mapa de Puno</h3>
-            <p class="map-caption">El mapa muestra los puntos ubicados de la ciudad elegida. El buscador filtra la lista. El centro de la vista es aproximado; no representa un paradero.</p>
+          <section id="map-panel" aria-labelledby="map-title">
+            <h3 id="map-title">Mapa de la región Puno</h3>
+            <div id="map" aria-label="Mapa interactivo de puntos de embarque"></div>
+            <p class="map-caption">Puno y Juliaca: puntos con coordenadas disponibles. Las ubicaciones pendientes se consultan en la lista.</p>
             <p id="map-summary" class="map-summary"></p>
             <div class="map-legend" aria-label="Leyenda del mapa"><span><b aria-hidden="true">●</b> Punto de embarque (S: simulado)</span><span><b class="reference-symbol" aria-hidden="true">◆</b> Referencia para llegar</span></div>
             <p id="map-status" class="map-status" role="status" aria-live="polite">Abre la vista de mapa para cargarla.</p>
-            <div id="map" aria-label="Mapa interactivo de puntos de embarque"></div>
             <p class="map-credit">Mapa base: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Colaboradores de OpenStreetMap</a> · <a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a></p>
             <div class="map-actions"><button type="button" id="retry-map" class="secondary-button">Reintentar mapa base</button><button type="button" id="back-to-list" class="secondary-button">Volver a la lista</button></div>
             <div id="map-pending"></div>

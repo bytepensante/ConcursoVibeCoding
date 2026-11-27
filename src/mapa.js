@@ -19,6 +19,16 @@ export function crearMapa({ elemento, estado, abrirPunto, probarFallo = false })
   let fallos = 0;
   let cargadas = 0;
 
+  function encuadrar() {
+    const ubicados = [...puntosActuales.values()].filter(tieneCoordenadas).map((punto) => [punto.coordenadas.latitud, punto.coordenadas.longitud]);
+    if (!ciudadActual) {
+      // Ambas ciudades permanecen en el encuadre incluso sin puntos georreferenciados.
+      mapa.fitBounds(L.latLngBounds([...Object.values(centros), ...ubicados]), { padding: [36, 36], maxZoom: 12, animate: false });
+    } else if (ubicados.length) {
+      mapa.fitBounds(L.latLngBounds(ubicados), { padding: [40, 40], maxZoom: 14, animate: false });
+    } else mapa.setView(centros[ciudadActual], 13, { animate: false });
+  }
+
   // El fallo forzado solo se habilita en desarrollo para comprobar tileerror.
   const base = L.tileLayer(probarFallo
     ? '/__mapa-base-no-disponible__/{z}/{x}/{y}.png'
@@ -65,19 +75,20 @@ export function crearMapa({ elemento, estado, abrirPunto, probarFallo = false })
       const marcador = L.marker([punto.coordenadas.latitud, punto.coordenadas.longitud], {
         icon: icono, title: punto.nombre, alt: punto.nombre, keyboard: true,
       }).on('click', () => abrirPunto(punto.id)).addTo(capaMarcadores);
+      if (punto.simulado) {
+        const nombre = document.createElement('span');
+        nombre.textContent = punto.nombre;
+        marcador.bindTooltip(nombre, { permanent: true, direction: 'bottom', offset: [0, 4], className: 'reference-tooltip' });
+      }
       marcadores.set(punto.id, marcador);
     }
     if (ciudadActual !== ciudadId) {
       ciudadActual = ciudadId;
       ultimoPunto = null;
-      mapa.setView(centros[ciudadId], 13, { animate: false });
     }
-    const seleccionAnterior = ultimoPunto;
     ultimoPunto = puntosActuales.has(seleccionado) ? seleccionado : null;
-    if (!ultimoPunto && seleccionAnterior) {
-      mapa.setView(centros[ciudadId], 13, { animate: false });
-    }
     if (ultimoPunto) enfocar(ultimoPunto);
+    else encuadrar();
   }
 
   function enfocar(id) {
@@ -117,7 +128,7 @@ export function crearMapa({ elemento, estado, abrirPunto, probarFallo = false })
     const marcador = marcadores.get(id);
     if (marcador) mapa.setView(marcador.getLatLng(), 16, { animate: false });
     else if (referencias.length) mapa.fitBounds(L.latLngBounds(referencias.map((referencia) => [referencia.coordenadas.latitud, referencia.coordenadas.longitud])), { padding: [40, 40], maxZoom: 16, animate: false });
-    else mapa.setView(centros[ciudadActual], 13, { animate: false });
+    else encuadrar();
     // Señal de selección visible y accesible, útil también sin teselas.
     for (const [puntoId, item] of marcadores) item.getElement()?.classList.toggle('marker-selected', puntoId === id);
   }
@@ -125,7 +136,7 @@ export function crearMapa({ elemento, estado, abrirPunto, probarFallo = false })
   return {
     actualizar,
     enfocar,
-    mostrar() { mapa.invalidateSize({ pan: false }); if (ultimoPunto) enfocar(ultimoPunto); },
+    mostrar() { mapa.invalidateSize({ pan: false }); if (ultimoPunto) enfocar(ultimoPunto); else encuadrar(); },
     reintentar() { base.redraw(); },
   };
 }

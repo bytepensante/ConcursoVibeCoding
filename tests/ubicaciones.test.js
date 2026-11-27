@@ -48,3 +48,11 @@ test('cada punto documentado georreferenciado exige procedencia de coordenadas',
     }
   }
 });
+
+test('Todas las ciudades devuelve los puntos de Puno y Juliaca sin duplicados', () => {
+  const puntos = puntosDeCiudad(catalogo.puntosEmbarque, '');
+  assert.deepEqual(new Set(puntos.map((punto) => punto.ciudadId)), new Set(['puno', 'juliaca']));
+  assert.equal(puntos.length, 2);
+  assert.equal(separarUbicaciones(puntos, '').pendientes.length, 2);
+  assert.equal(puntosDeCiudad(demo.puntos, '').length, 2);
+});

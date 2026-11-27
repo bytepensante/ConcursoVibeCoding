@@ -179,3 +179,33 @@ Ejecuta las pruebas existentes y npm run build. Guarda este mensaje íntegro com
 - Se comprobó el ejemplo de Puno con dos referencias: cruce con marcador simulado y entrada con solo descripción. El cruce documental de Lampa con Costanera no recibió marcador.
 - Con fallo real de las imágenes del mapa base (`?probarMapaSinBase=1` en desarrollo), se verificaron en ambas pantallas las referencias escritas del cruce y de Las Mercedes en sus fichas y en el panel bajo el mapa. También funcionó el popup de la referencia simulada sin teselas.
 - Resultado geográfico: **ninguna referencia documental ubicada**. Solo descripción: cruce Jr. Lampa / Av. Costanera y Terminal Las Mercedes en Juliaca (acceso preciso pendiente). En el mapa, únicamente tras activar la demo: dos cruces ficticios identificados como simulados. La entrada de ejemplo de Puno queda solo escrita.
+
+## Prompt 06
+
+```text
+Continúa Rumbo Puno. Haz que el mapa de la región Puno sea la vista principal al abrir la aplicación.\
+\
+1\. Muestra desde el inicio los marcadores de todos los paraderos y terminales zonales registrados con coordenadas en Puno y Juliaca. Ajusta el encuadre para que se vean los marcadores de ambas ciudades sin tener que elegir una primero.\
+2\. Al tocar o hacer clic en un marcador, abre una ficha con el nombre del paradero y su lista de destinos directos registrados. Usa el catálogo existente y conserva los estados de verificación y las referencias disponibles.\
+3\. Mantén el buscador visible. Si el usuario elige una ciudad de salida, filtra el mapa por esa ciudad. Incluye la opción “Todas las ciudades” para volver a la vista inicial.\
+4\. Mantén los puntos sin coordenadas disponibles en el buscador con el aviso “Ubicación pendiente de confirmar”. Los marcadores simulados deben seguir identificándose como “Simulado” tanto en el mapa como en su ficha.\
+5\. Verifica en celular y escritorio que el mapa aparezca al abrir la app, que muestre ambas ciudades inicialmente y que al tocar un marcador se vean el nombre y los destinos del paradero correcto. Comprueba también que el buscador siga funcionando si el mapa base no carga.\
+\
+Ejecuta las pruebas existentes y npm run build. Guarda este mensaje íntegro como Prompt 06 en HISTORIAL_PROMPTS.md.
+```
+
+### Implementación del Prompt 06
+
+- Vista inicial Mapa y opción **Todas las ciudades** seleccionada. Se carga Leaflet al abrir la aplicación y se encuadran Puno y Juliaca, incluyendo todos los puntos que tengan coordenadas válidas.
+- Elegir una ciudad filtra sus puntos; volver a Todas las ciudades restaura el encuadre conjunto. La selección de un marcador sigue usando la ficha compartida con destinos, estados y referencias.
+- Buscador conservado sobre el mapa; los dos puntos documentados sin coordenadas permanecen en sus resultados y en la lista de pendientes, sin posiciones inventadas. La demo sigue siendo opcional y empieza desactivada; al activarla se ven los dos ejemplos rotulados como simulados.
+- Se conserva la separación del mapa base y el catálogo local. Herramientas y skills: los mismos ya registrados, sin otros modelos, subagentes, consultas externas ni generación de imágenes.
+
+### Verificación del Prompt 06
+
+- `npm test`: **23 pruebas aprobadas**, incluidas las existentes y las nuevas comprobaciones del ámbito Todas las ciudades y la búsqueda sin seleccionar origen. `npm run build`: compilación correcta.
+- Apertura nueva y recarga en **390 × 844** y **1440 × 1000**: mapa visible sin pulsar Mapa y opción Todas las ciudades seleccionada. Buscador disponible sobre el mapa y presentación inicial compacta.
+- La comprobación de encuadre con la demo activada confirmó los dos marcadores, uno de Puno y otro de Juliaca, dentro de los límites visibles del mapa. Los dos registros documentados no tienen coordenadas: permanecen pendientes y no se les asignaron marcadores.
+- Filtro por Puno: un marcador simulado de Puno y ninguno de Juliaca. Regreso a Todas las ciudades: dos marcadores y encuadre conjunto. Cada ejemplo abrió su ficha con el nombre y destino simulado correctos, con identificación explícita en el marcador, la etiqueta y la ficha.
+- Fallo real de imágenes de mapa base en desarrollo: desde Todas las ciudades se buscó `LAM` y se abrió Las Mercedes con Lampa, Santa Lucía, fuentes, referencias y ubicación pendiente. En celular se comprobó Puno + `Llachon`, la ausencia de salida directa, el acceso vía Capachica y la ficha del paradero pendiente.
+- No se añadieron ni alteraron coordenadas de puntos o referencias documentadas. La demo continúa desactivada al abrir la app; se activa solo para comprobar los marcadores simulados.

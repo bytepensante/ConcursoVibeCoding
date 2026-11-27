@@ -80,7 +80,9 @@ Los dos marcadores de demo son ficticios y no reducen estos pendientes. Una fich
 
 ## Interfaz inicial
 
-Diseño adaptable a celular, selector de Puno o Juliaca y búsqueda por nombre completo o parcial, ignorando mayúsculas y tildes (por ejemplo, `Llachon`, `LLACHÓN` o `llach`). Los resultados se agrupan por destino y muestran todos los puntos de la ciudad elegida que tienen una salida directa registrada. Limpiar la búsqueda conserva la ciudad seleccionada.
+La app abre en el **mapa regional**, con **Todas las ciudades** seleccionado y el buscador visible. El encuadre incluye Puno y Juliaca y todos los puntos con coordenadas válidas. Al elegir Puno o Juliaca se filtra el mapa; Todas las ciudades restaura la vista conjunta. Los dos puntos documentados siguen sin coordenadas: no aparecen como marcadores hasta confirmar su ubicación. La demo opcional permite ver ambos ejemplos simulados juntos.
+
+Diseño adaptable a celular, selector de ciudad y búsqueda por nombre completo o parcial, ignorando mayúsculas y tildes (por ejemplo, `Llachon`, `LLACHÓN` o `llach`). Los resultados se agrupan por destino y muestran todos los puntos de las ciudades elegidas con salida directa registrada. Limpiar la búsqueda conserva el ámbito seleccionado.
 
 Se distingue **Destino no encontrado** de **No hay una salida directa registrada desde esta ciudad**. Llachón se reconoce en el catálogo y muestra su acceso documentado desde Puno vía Capachica, sin inferir una salida directa. Un filtro de tipo sin coincidencias tiene su propio mensaje.
 
@@ -95,7 +97,7 @@ No incluye horarios, tarifas, reservas, ubicación del usuario ni validaciones d
 - Tocar un marcador abre la misma ficha de la lista. Elegir un punto con coordenadas muestra el mapa y lo centra en su marcador; cerrar la ficha permite verlo seleccionado.
 - Sin coordenadas, el punto sigue en la lista y su ficha indica **Ubicación pendiente de confirmar**. También se puede abrir desde la lista de pendientes bajo el mapa.
 - La demo es opcional y empieza desactivada. **Mostrar puntos simulados (solo demo)** habilita un punto ficticio por ciudad, con marcador naranja **S** y ficha rotulada **Simulado**. Está en `src/data/demo-mapa.json`, separada de los puntos y las salidas documentadas. No representa ubicaciones ni servicios reales, no participa del buscador y no sirve para viajar.
-- Leaflet se carga solo al abrir el mapa. El catálogo, el buscador y las fichas no esperan las teselas. Ante errores de imágenes o espera prolongada, se informa del fallo y quedan disponibles los marcadores, las fichas, el reintento del mapa base y el regreso a la lista.
+- Leaflet se carga al abrir la aplicación. El catálogo, el buscador y las fichas no esperan las teselas. Ante errores de imágenes o espera prolongada, se informa del fallo y quedan disponibles los marcadores, las fichas, el reintento del mapa base y el regreso a la lista.
 
 Para reproducir un fallo de teselas **solo en desarrollo**, abre `http://127.0.0.1:5173/?probarMapaSinBase=1`. La capa solicita imágenes locales inexistentes para disparar los eventos reales de error de Leaflet. Activa la demo, prueba un marcador, vuelve a Lista, busca Lampa desde Juliaca y abre Las Mercedes. Este parámetro no cambia la capa de producción. No se simula una verificación geográfica.
 
@@ -129,4 +131,4 @@ La revisión corrigió los resúmenes de las tarjetas del catálogo para que ind
 
 ## Historial y commits
 
-`HISTORIAL_PROMPTS.md` conserva íntegros los prompts 01–05, el mensaje de corrección del CSS, las herramientas de IA y los skills usados realmente. Los commits se deben realizar únicamente de **13:30 a 16:00, zona `America/Lima` (Perú)**. Comprueba la hora inmediatamente antes de cada commit; fuera de esa franja, deja los cambios sin commit.
+`HISTORIAL_PROMPTS.md` conserva íntegros los prompts 01–06, el mensaje de corrección del CSS, las herramientas de IA y los skills usados realmente. Los commits se deben realizar únicamente de **13:30 a 16:00, zona `America/Lima` (Perú)**. Comprueba la hora inmediatamente antes de cada commit; fuera de esa franja, deja los cambios sin commit.

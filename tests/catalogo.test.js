@@ -121,3 +121,11 @@ test('un filtro de tipo no convierte una salida existente en una salida ausente'
   assert.equal(destino.haySalidaDesdeCiudad, true);
   assert.deepEqual(destino.puntos, []);
 });
+
+test('buscar sin elegir ciudad conserva todos los puntos y sus salidas directas', () => {
+  const destinos = buscarDestinos(catalogo, { ciudadId: '', consulta: '' });
+  const ids = new Set(destinos.flatMap((destino) => destino.puntos.map((punto) => punto.id)));
+  assert.deepEqual(ids, new Set(['puno-lampa-costanera', 'juliaca-las-mercedes']));
+  const lampa = buscarDestinos(catalogo, { ciudadId: '', consulta: 'LAM' });
+  assert.equal(lampa[0].puntos[0].ciudadId, 'juliaca');
+});

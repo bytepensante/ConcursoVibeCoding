@@ -12,7 +12,7 @@ const detail = document.querySelector('#point-detail');
 const demoToggle = document.querySelector('#show-demo');
 const mapStatus = document.querySelector('#map-status');
 let tipo = '';
-let vista = 'lista';
+let vista = 'mapa';
 let controladorMapa;
 let cargaMapa;
 let puntoSeleccionado;
@@ -28,8 +28,8 @@ function puntosEnMapa() {
 function actualizarMapa() {
   const { ubicados, pendientes } = separarUbicaciones(catalogo.puntosEmbarque, origin.value);
   const simulados = puntosSimulados();
-  document.querySelector('#map-title').textContent = `Mapa de ${nombreCiudad(origin.value)}`;
-  document.querySelector('#map-summary').textContent = `${ubicados.length} ${ubicados.length === 1 ? 'punto documentado ubicado' : 'puntos documentados ubicados'} · ${pendientes.length} ${pendientes.length === 1 ? 'ubicación pendiente' : 'ubicaciones pendientes'} de confirmar${simulados.length ? ` · ${simulados.length} punto simulado (S), ajeno al catálogo` : ''}`;
+  document.querySelector('#map-title').textContent = origin.value ? `Mapa de ${nombreCiudad(origin.value)}` : 'Mapa de la región Puno';
+  document.querySelector('#map-summary').textContent = `${ubicados.length} ${ubicados.length === 1 ? 'punto documentado ubicado' : 'puntos documentados ubicados'} · ${pendientes.length} ${pendientes.length === 1 ? 'ubicación pendiente' : 'ubicaciones pendientes'} de confirmar${simulados.length ? ` · ${simulados.length} ${simulados.length === 1 ? 'punto simulado' : 'puntos simulados'} (S), fuera del catálogo` : ''}`;
   document.querySelector('#map-pending').innerHTML = pendientes.length ? `<h4>Disponibles sin ubicación confirmada</h4><p>Estos puntos siguen en la lista y no tienen marcador.</p>${pendientes.map((punto) => `<button type="button" class="secondary-button" data-point="${escapeHTML(punto.id)}" aria-haspopup="dialog">${escapeHTML(punto.nombre)} · Ubicación pendiente de confirmar</button>`).join('')}` : '';
   document.querySelector('#demo-list').hidden = !simulados.length;
   document.querySelector('#demo-list').innerHTML = simulados.length ? `<h3>Demostración separada · Simulado</h3><p>Puntos y destinos ficticios. No forman parte de los resultados del buscador ni sirven para viajar.</p>${simulados.map((punto) => `<article class="demo-card"><h4>${escapeHTML(punto.nombre)}</h4><p>Ubicación simulada, sin fuente geográfica verificada.</p><button type="button" class="secondary-button" data-point="${escapeHTML(punto.id)}" aria-haspopup="dialog">Ver ficha simulada y centrar mapa</button></article>`).join('')}` : '';
@@ -65,6 +65,7 @@ async function iniciarMapa() {
 
 function cambiarVista(nuevaVista) {
   vista = nuevaVista;
+  document.body.classList.toggle('map-view', vista === 'mapa');
   document.querySelector('#list-panel').hidden = vista !== 'lista';
   document.querySelector('#map-panel').hidden = vista !== 'mapa';
   document.querySelector('#show-list').setAttribute('aria-pressed', String(vista === 'lista'));
@@ -74,7 +75,8 @@ function cambiarVista(nuevaVista) {
 
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const nombreDestino = (id) => catalogo.destinos.find((destino) => destino.id === id)?.nombre ?? '';
-const nombreCiudad = (id) => catalogo.ciudadesSalida.find((ciudad) => ciudad.id === id)?.nombre ?? '';
+const nombreCiudad = (id) => id ? catalogo.ciudadesSalida.find((ciudad) => ciudad.id === id)?.nombre ?? '' : 'Todas las ciudades';
+const ambitoSalida = () => origin.value ? `desde ${nombreCiudad(origin.value)}` : 'en Puno y Juliaca';
 const icon = (type) => type === 'terminal_zonal'
   ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V6l7-3 7 3v15M9 21v-5h6v5M9 9h1m4 0h1M9 12h1m4 0h1"/></svg>'
   : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>';
@@ -113,22 +115,21 @@ function accesoHTML(acceso) {
 }
 
 function destinoHTML(destino) {
-  const ciudad = escapeHTML(nombreCiudad(origin.value));
   let contenido;
   if (destino.puntos.length) {
     contenido = `<div class="point-grid">${destino.puntos.map(puntoHTML).join('')}</div>`;
   } else if (destino.haySalidaDesdeCiudad) {
     contenido = '<div class="empty-state"><h4>No hay puntos de este tipo para el destino</h4><p>Prueba con todos los tipos de punto de embarque.</p><button type="button" class="secondary-button" data-show-types>Ver todos los tipos</button></div>';
   } else {
-    contenido = `<div class="empty-state"><h4>No hay una salida directa registrada desde esta ciudad</h4><p>Reconocemos ${escapeHTML(destino.nombre)} en el catálogo, pero no tenemos una salida directa registrada desde ${ciudad}. Esto no significa que no exista transporte.</p></div>`;
+    contenido = `<div class="empty-state"><h4>${origin.value ? 'No hay una salida directa registrada desde esta ciudad' : 'No hay una salida directa registrada en estas ciudades'}</h4><p>Reconocemos ${escapeHTML(destino.nombre)} en el catálogo, pero no tenemos una salida directa registrada ${escapeHTML(ambitoSalida())}. Esto no significa que no exista transporte.</p></div>`;
   }
-  return `<section class="destination-result" aria-labelledby="result-${escapeHTML(destino.id)}"><div class="destination-result-heading"><h3 id="result-${escapeHTML(destino.id)}">${escapeHTML(destino.nombre)}</h3><p>Desde ${ciudad} · ${destino.puntos.length} ${destino.puntos.length === 1 ? 'punto de embarque' : 'puntos de embarque'}</p></div>${contenido}${destino.accesos.map(accesoHTML).join('')}</section>`;
+  return `<section class="destination-result" aria-labelledby="result-${escapeHTML(destino.id)}"><div class="destination-result-heading"><h3 id="result-${escapeHTML(destino.id)}">${escapeHTML(destino.nombre)}</h3><p>${escapeHTML(ambitoSalida())} · ${destino.puntos.length} ${destino.puntos.length === 1 ? 'punto de embarque' : 'puntos de embarque'}</p></div>${contenido}${destino.accesos.map(accesoHTML).join('')}</section>`;
 }
 
 function render() {
   const destinos = buscarDestinos(catalogo, { ciudadId: origin.value, consulta: destination.value, tipo });
   const puntosUnicos = new Set(destinos.flatMap((destino) => destino.puntos.map((punto) => punto.id)));
-  count.textContent = `${destinos.length} ${destinos.length === 1 ? 'destino' : 'destinos'} · ${puntosUnicos.size} ${puntosUnicos.size === 1 ? 'punto' : 'puntos'} desde ${nombreCiudad(origin.value)}`;
+  count.textContent = `${destinos.length} ${destinos.length === 1 ? 'destino' : 'destinos'} · ${puntosUnicos.size} ${puntosUnicos.size === 1 ? 'punto' : 'puntos'} ${ambitoSalida()}`;
   results.innerHTML = destinos.length ? destinos.map(destinoHTML).join('') : `<div class="empty-state"><span class="empty-icon">${icon('paradero')}</span><h3>Destino no encontrado</h3><p>No encontramos coincidencias para “${escapeHTML(destination.value.trim())}”. Prueba con una parte del nombre o consulta los destinos del catálogo.</p><button type="button" class="secondary-button" id="empty-reset">Ver destinos del catálogo</button></div>`;
   document.querySelector('#reset-filters').hidden = !destination.value && !tipo;
 }
@@ -165,13 +166,12 @@ function abrirPunto(id) {
 }
 
 function renderCatalogoDestinos() {
-  const ciudad = escapeHTML(nombreCiudad(origin.value));
   const destinos = buscarDestinos(catalogo, { ciudadId: origin.value });
   document.querySelector('#destination-list').innerHTML = destinos.map((destino) => {
     const resumen = destino.puntos.length
-      ? `${destino.puntos.length} ${destino.puntos.length === 1 ? 'punto con salida directa' : 'puntos con salida directa'} desde ${ciudad}`
-      : `Sin salida directa registrada desde ${ciudad}${destino.accesos.length ? ` · Referencia vía ${escapeHTML(nombreDestino(destino.accesos[0].viaDestinoId))}` : ''}`;
-    return `<button class="destination-card" type="button" data-destination="${escapeHTML(destino.id)}"><span class="destination-topline">PROVINCIA DE ${escapeHTML(destino.provincia.toLocaleUpperCase('es'))}</span><strong>${escapeHTML(destino.nombre)}</strong><span>${resumen}</span><span class="destination-cta">Buscar desde ${ciudad}</span></button>`;
+      ? `${destino.puntos.length} ${destino.puntos.length === 1 ? 'punto con salida directa' : 'puntos con salida directa'} ${escapeHTML(ambitoSalida())}`
+      : `Sin salida directa registrada ${escapeHTML(ambitoSalida())}${destino.accesos.length ? ` · Referencia vía ${escapeHTML(nombreDestino(destino.accesos[0].viaDestinoId))}` : ''}`;
+    return `<button class="destination-card" type="button" data-destination="${escapeHTML(destino.id)}"><span class="destination-topline">PROVINCIA DE ${escapeHTML(destino.provincia.toLocaleUpperCase('es'))}</span><strong>${escapeHTML(destino.nombre)}</strong><span>${resumen}</span><span class="destination-cta">Buscar ${escapeHTML(ambitoSalida())}</span></button>`;
   }).join('');
 }
 
@@ -239,3 +239,4 @@ detail.addEventListener('close', () => {
 render();
 actualizarMapa();
 renderCatalogoDestinos();
+cambiarVista('mapa');
