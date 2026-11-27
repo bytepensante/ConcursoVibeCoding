@@ -2,8 +2,14 @@
   "version": 1,
   "region": "Puno",
   "ciudadesSalida": [
-    { "id": "puno", "nombre": "Puno" },
-    { "id": "juliaca", "nombre": "Juliaca" }
+    {
+      "id": "puno",
+      "nombre": "Puno"
+    },
+    {
+      "id": "juliaca",
+      "nombre": "Juliaca"
+    }
   ],
   "puntosEmbarque": [
     {
@@ -67,13 +73,309 @@
           "fuentesCoordenadas": []
         }
       ]
+    },
+    {
+      "id": "puno-terminal-terrestre",
+      "ciudadId": "puno",
+      "provincia": "Puno",
+      "nombre": "Terminal Terrestre",
+      "tipo": "terminal_terrestre",
+      "referencia": "Av. Simón Bolívar 1201 / Jr. 1.° de Mayo",
+      "observaciones": "El PDF añade “otras ciudades”, sin identificarlas, y señala fichas próximas agrupadas. No se infieren destinos adicionales.",
+      "coordenadas": {
+        "latitud": -15.84362,
+        "longitud": -70.01726
+      },
+      "fuentesCoordenadas": [
+        {
+          "tipo": "pdf",
+          "archivo": "terminales de puno.pdf",
+          "pagina": 1,
+          "entidad": "Documento aportado por el usuario",
+          "titulo": "terminales de puno.pdf · página 1",
+          "url": "/fuentes/terminales-de-puno.pdf#page=1",
+          "seccion": "Provincia / localidad: Puno · Terminal Terrestre",
+          "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+        }
+      ],
+      "fuentes": [
+        {
+          "tipo": "pdf",
+          "archivo": "terminales de puno.pdf",
+          "pagina": 1,
+          "entidad": "Documento aportado por el usuario",
+          "titulo": "terminales de puno.pdf · página 1",
+          "url": "/fuentes/terminales-de-puno.pdf#page=1",
+          "seccion": "Provincia / localidad: Puno · Terminal Terrestre",
+          "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+        }
+      ],
+      "referencias": [
+        {
+          "id": "puno-terminal-terrestre-direccion-pdf",
+          "nombre": "Av. Simón Bolívar 1201 / Jr. 1.° de Mayo",
+          "descripcion": "Dirección o referencia publicada para Terminal Terrestre en el PDF. La coordenada del terminal no se atribuye a una entrada o cruce específico.",
+          "estado": "descripcion_documentada",
+          "fuentes": [
+            {
+              "tipo": "pdf",
+              "archivo": "terminales de puno.pdf",
+              "pagina": 1,
+              "entidad": "Documento aportado por el usuario",
+              "titulo": "terminales de puno.pdf · página 1",
+              "url": "/fuentes/terminales-de-puno.pdf#page=1",
+              "seccion": "Provincia / localidad: Puno · Terminal Terrestre",
+              "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+            }
+          ],
+          "coordenadas": null,
+          "estadoCoordenadas": "pendientes",
+          "fuentesCoordenadas": []
+        }
+      ]
+    },
+    {
+      "id": "puno-terminal-zonal-sur",
+      "ciudadId": "puno",
+      "provincia": "Puno",
+      "nombre": "Terminal Zonal Sur",
+      "tipo": "terminal_zonal",
+      "referencia": "Jr. Branden 415",
+      "observaciones": "Destinos asignados por la fila del terminal en el PDF. Operación actual pendiente de verificar.",
+      "coordenadas": {
+        "latitud": -15.84747,
+        "longitud": -70.01504
+      },
+      "fuentesCoordenadas": [
+        {
+          "tipo": "pdf",
+          "archivo": "terminales de puno.pdf",
+          "pagina": 1,
+          "entidad": "Documento aportado por el usuario",
+          "titulo": "terminales de puno.pdf · página 1",
+          "url": "/fuentes/terminales-de-puno.pdf#page=1",
+          "seccion": "Provincia / localidad: Puno · Terminal Zonal Sur",
+          "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+        }
+      ],
+      "fuentes": [
+        {
+          "tipo": "pdf",
+          "archivo": "terminales de puno.pdf",
+          "pagina": 1,
+          "entidad": "Documento aportado por el usuario",
+          "titulo": "terminales de puno.pdf · página 1",
+          "url": "/fuentes/terminales-de-puno.pdf#page=1",
+          "seccion": "Provincia / localidad: Puno · Terminal Zonal Sur",
+          "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+        }
+      ],
+      "referencias": [
+        {
+          "id": "puno-terminal-zonal-sur-direccion-pdf",
+          "nombre": "Jr. Branden 415",
+          "descripcion": "Dirección o referencia publicada para Terminal Zonal Sur en el PDF. La coordenada del terminal no se atribuye a una entrada o cruce específico.",
+          "estado": "descripcion_documentada",
+          "fuentes": [
+            {
+              "tipo": "pdf",
+              "archivo": "terminales de puno.pdf",
+              "pagina": 1,
+              "entidad": "Documento aportado por el usuario",
+              "titulo": "terminales de puno.pdf · página 1",
+              "url": "/fuentes/terminales-de-puno.pdf#page=1",
+              "seccion": "Provincia / localidad: Puno · Terminal Zonal Sur",
+              "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+            }
+          ],
+          "coordenadas": null,
+          "estadoCoordenadas": "pendientes",
+          "fuentesCoordenadas": []
+        }
+      ]
+    },
+    {
+      "id": "puno-terminal-zonal-norte",
+      "ciudadId": "puno",
+      "provincia": "Puno",
+      "nombre": "Terminal Zonal Norte",
+      "tipo": "terminal_zonal",
+      "referencia": "Av. Costanera 209",
+      "observaciones": "El PDF menciona “zona norte” sin detallar localidades y reportes recientes de operación irregular. No se infieren destinos adicionales.",
+      "coordenadas": {
+        "latitud": -15.84266,
+        "longitud": -70.01739
+      },
+      "fuentesCoordenadas": [
+        {
+          "tipo": "pdf",
+          "archivo": "terminales de puno.pdf",
+          "pagina": 1,
+          "entidad": "Documento aportado por el usuario",
+          "titulo": "terminales de puno.pdf · página 1",
+          "url": "/fuentes/terminales-de-puno.pdf#page=1",
+          "seccion": "Provincia / localidad: Puno · Terminal Zonal Norte",
+          "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+        }
+      ],
+      "fuentes": [
+        {
+          "tipo": "pdf",
+          "archivo": "terminales de puno.pdf",
+          "pagina": 1,
+          "entidad": "Documento aportado por el usuario",
+          "titulo": "terminales de puno.pdf · página 1",
+          "url": "/fuentes/terminales-de-puno.pdf#page=1",
+          "seccion": "Provincia / localidad: Puno · Terminal Zonal Norte",
+          "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+        }
+      ],
+      "referencias": [
+        {
+          "id": "puno-terminal-zonal-norte-direccion-pdf",
+          "nombre": "Av. Costanera 209",
+          "descripcion": "Dirección o referencia publicada para Terminal Zonal Norte en el PDF. La coordenada del terminal no se atribuye a una entrada o cruce específico.",
+          "estado": "descripcion_documentada",
+          "fuentes": [
+            {
+              "tipo": "pdf",
+              "archivo": "terminales de puno.pdf",
+              "pagina": 1,
+              "entidad": "Documento aportado por el usuario",
+              "titulo": "terminales de puno.pdf · página 1",
+              "url": "/fuentes/terminales-de-puno.pdf#page=1",
+              "seccion": "Provincia / localidad: Puno · Terminal Zonal Norte",
+              "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+            }
+          ],
+          "coordenadas": null,
+          "estadoCoordenadas": "pendientes",
+          "fuentesCoordenadas": []
+        }
+      ]
+    },
+    {
+      "id": "puno-terminal-virgen-fatima",
+      "ciudadId": "puno",
+      "provincia": "Puno",
+      "nombre": "Terminal Virgen de Fátima",
+      "tipo": "terminal",
+      "referencia": "Jr. Rosendo Huirse 198",
+      "observaciones": "El PDF señala fichas de nombres similares agrupadas. Se conserva un único punto.",
+      "coordenadas": {
+        "latitud": -15.84099,
+        "longitud": -70.02051
+      },
+      "fuentesCoordenadas": [
+        {
+          "tipo": "pdf",
+          "archivo": "terminales de puno.pdf",
+          "pagina": 2,
+          "entidad": "Documento aportado por el usuario",
+          "titulo": "terminales de puno.pdf · página 2",
+          "url": "/fuentes/terminales-de-puno.pdf#page=2",
+          "seccion": "Provincia / localidad: Puno · Terminal Virgen de Fátima",
+          "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+        }
+      ],
+      "fuentes": [
+        {
+          "tipo": "pdf",
+          "archivo": "terminales de puno.pdf",
+          "pagina": 2,
+          "entidad": "Documento aportado por el usuario",
+          "titulo": "terminales de puno.pdf · página 2",
+          "url": "/fuentes/terminales-de-puno.pdf#page=2",
+          "seccion": "Provincia / localidad: Puno · Terminal Virgen de Fátima",
+          "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+        }
+      ],
+      "referencias": [
+        {
+          "id": "puno-terminal-virgen-fatima-direccion-pdf",
+          "nombre": "Jr. Rosendo Huirse 198",
+          "descripcion": "Dirección o referencia publicada para Terminal Virgen de Fátima en el PDF. La coordenada del terminal no se atribuye a una entrada o cruce específico.",
+          "estado": "descripcion_documentada",
+          "fuentes": [
+            {
+              "tipo": "pdf",
+              "archivo": "terminales de puno.pdf",
+              "pagina": 2,
+              "entidad": "Documento aportado por el usuario",
+              "titulo": "terminales de puno.pdf · página 2",
+              "url": "/fuentes/terminales-de-puno.pdf#page=2",
+              "seccion": "Provincia / localidad: Puno · Terminal Virgen de Fátima",
+              "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+            }
+          ],
+          "coordenadas": null,
+          "estadoCoordenadas": "pendientes",
+          "fuentesCoordenadas": []
+        }
+      ]
     }
   ],
   "destinos": [
-    { "id": "capachica", "nombre": "Capachica", "provincia": "Puno", "region": "Puno" },
-    { "id": "lampa", "nombre": "Lampa", "provincia": "Lampa", "region": "Puno" },
-    { "id": "santa-lucia", "nombre": "Santa Lucía", "provincia": "Lampa", "region": "Puno" },
-    { "id": "llachon", "nombre": "Llachón", "provincia": "Puno", "region": "Puno" }
+    {
+      "id": "capachica",
+      "nombre": "Capachica",
+      "provincia": "Puno",
+      "region": "Puno"
+    },
+    {
+      "id": "lampa",
+      "nombre": "Lampa",
+      "provincia": "Lampa",
+      "region": "Puno"
+    },
+    {
+      "id": "santa-lucia",
+      "nombre": "Santa Lucía",
+      "provincia": "Lampa",
+      "region": "Puno"
+    },
+    {
+      "id": "llachon",
+      "nombre": "Llachón",
+      "provincia": "Puno",
+      "region": "Puno"
+    },
+    {
+      "id": "juliaca",
+      "nombre": "Juliaca",
+      "provincia": "San Román",
+      "region": "Puno"
+    },
+    {
+      "id": "arequipa",
+      "nombre": "Arequipa",
+      "provincia": "Arequipa",
+      "region": "Arequipa"
+    },
+    {
+      "id": "ilave",
+      "nombre": "Ilave",
+      "provincia": "El Collao",
+      "region": "Puno"
+    },
+    {
+      "id": "juli",
+      "nombre": "Juli",
+      "provincia": "Chucuito",
+      "region": "Puno"
+    },
+    {
+      "id": "desaguadero",
+      "nombre": "Desaguadero",
+      "provincia": "Chucuito",
+      "region": "Puno"
+    },
+    {
+      "id": "yunguyo",
+      "nombre": "Yunguyo",
+      "provincia": "Yunguyo",
+      "region": "Puno"
+    }
   ],
   "salidasDirectas": [
     {
@@ -121,6 +423,158 @@
           "url": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=2771",
           "seccion": "Ruta de acceso al recurso",
           "nota": "Documenta el tramo del Terminal Zonal Las Mercedes de Juliaca al terminal zonal de Santa Lucía."
+        }
+      ]
+    },
+    {
+      "id": "puno-terminal-terrestre-juliaca",
+      "puntoEmbarqueId": "puno-terminal-terrestre",
+      "destinoId": "juliaca",
+      "estadoVerificacion": "Documentado, pendiente de verificar en campo",
+      "fechaVerificacionCampo": null,
+      "fuentes": [
+        {
+          "tipo": "pdf",
+          "archivo": "terminales de puno.pdf",
+          "pagina": 1,
+          "entidad": "Documento aportado por el usuario",
+          "titulo": "terminales de puno.pdf · página 1",
+          "url": "/fuentes/terminales-de-puno.pdf#page=1",
+          "seccion": "Provincia / localidad: Puno · Terminal Terrestre",
+          "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+        }
+      ]
+    },
+    {
+      "id": "puno-terminal-terrestre-arequipa",
+      "puntoEmbarqueId": "puno-terminal-terrestre",
+      "destinoId": "arequipa",
+      "estadoVerificacion": "Documentado, pendiente de verificar en campo",
+      "fechaVerificacionCampo": null,
+      "fuentes": [
+        {
+          "tipo": "pdf",
+          "archivo": "terminales de puno.pdf",
+          "pagina": 1,
+          "entidad": "Documento aportado por el usuario",
+          "titulo": "terminales de puno.pdf · página 1",
+          "url": "/fuentes/terminales-de-puno.pdf#page=1",
+          "seccion": "Provincia / localidad: Puno · Terminal Terrestre",
+          "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+        }
+      ]
+    },
+    {
+      "id": "puno-terminal-zonal-sur-ilave",
+      "puntoEmbarqueId": "puno-terminal-zonal-sur",
+      "destinoId": "ilave",
+      "estadoVerificacion": "Documentado, pendiente de verificar en campo",
+      "fechaVerificacionCampo": null,
+      "fuentes": [
+        {
+          "tipo": "pdf",
+          "archivo": "terminales de puno.pdf",
+          "pagina": 1,
+          "entidad": "Documento aportado por el usuario",
+          "titulo": "terminales de puno.pdf · página 1",
+          "url": "/fuentes/terminales-de-puno.pdf#page=1",
+          "seccion": "Provincia / localidad: Puno · Terminal Zonal Sur",
+          "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+        }
+      ]
+    },
+    {
+      "id": "puno-terminal-zonal-sur-juli",
+      "puntoEmbarqueId": "puno-terminal-zonal-sur",
+      "destinoId": "juli",
+      "estadoVerificacion": "Documentado, pendiente de verificar en campo",
+      "fechaVerificacionCampo": null,
+      "fuentes": [
+        {
+          "tipo": "pdf",
+          "archivo": "terminales de puno.pdf",
+          "pagina": 1,
+          "entidad": "Documento aportado por el usuario",
+          "titulo": "terminales de puno.pdf · página 1",
+          "url": "/fuentes/terminales-de-puno.pdf#page=1",
+          "seccion": "Provincia / localidad: Puno · Terminal Zonal Sur",
+          "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+        }
+      ]
+    },
+    {
+      "id": "puno-terminal-zonal-sur-desaguadero",
+      "puntoEmbarqueId": "puno-terminal-zonal-sur",
+      "destinoId": "desaguadero",
+      "estadoVerificacion": "Documentado, pendiente de verificar en campo",
+      "fechaVerificacionCampo": null,
+      "fuentes": [
+        {
+          "tipo": "pdf",
+          "archivo": "terminales de puno.pdf",
+          "pagina": 1,
+          "entidad": "Documento aportado por el usuario",
+          "titulo": "terminales de puno.pdf · página 1",
+          "url": "/fuentes/terminales-de-puno.pdf#page=1",
+          "seccion": "Provincia / localidad: Puno · Terminal Zonal Sur",
+          "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+        }
+      ]
+    },
+    {
+      "id": "puno-terminal-zonal-sur-yunguyo",
+      "puntoEmbarqueId": "puno-terminal-zonal-sur",
+      "destinoId": "yunguyo",
+      "estadoVerificacion": "Documentado, pendiente de verificar en campo",
+      "fechaVerificacionCampo": null,
+      "fuentes": [
+        {
+          "tipo": "pdf",
+          "archivo": "terminales de puno.pdf",
+          "pagina": 1,
+          "entidad": "Documento aportado por el usuario",
+          "titulo": "terminales de puno.pdf · página 1",
+          "url": "/fuentes/terminales-de-puno.pdf#page=1",
+          "seccion": "Provincia / localidad: Puno · Terminal Zonal Sur",
+          "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+        }
+      ]
+    },
+    {
+      "id": "puno-terminal-zonal-norte-juliaca",
+      "puntoEmbarqueId": "puno-terminal-zonal-norte",
+      "destinoId": "juliaca",
+      "estadoVerificacion": "Documentado, pendiente de verificar en campo",
+      "fechaVerificacionCampo": null,
+      "fuentes": [
+        {
+          "tipo": "pdf",
+          "archivo": "terminales de puno.pdf",
+          "pagina": 1,
+          "entidad": "Documento aportado por el usuario",
+          "titulo": "terminales de puno.pdf · página 1",
+          "url": "/fuentes/terminales-de-puno.pdf#page=1",
+          "seccion": "Provincia / localidad: Puno · Terminal Zonal Norte",
+          "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
+        }
+      ]
+    },
+    {
+      "id": "puno-terminal-virgen-fatima-juliaca",
+      "puntoEmbarqueId": "puno-terminal-virgen-fatima",
+      "destinoId": "juliaca",
+      "estadoVerificacion": "Documentado, pendiente de verificar en campo",
+      "fechaVerificacionCampo": null,
+      "fuentes": [
+        {
+          "tipo": "pdf",
+          "archivo": "terminales de puno.pdf",
+          "pagina": 2,
+          "entidad": "Documento aportado por el usuario",
+          "titulo": "terminales de puno.pdf · página 2",
+          "url": "/fuentes/terminales-de-puno.pdf#page=2",
+          "seccion": "Provincia / localidad: Puno · Terminal Virgen de Fátima",
+          "nota": "Coordenadas y destinos transcritos del documento. No equivale a verificación en campo."
         }
       ]
     }

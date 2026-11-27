@@ -25,7 +25,7 @@ export function crearMapa({ elemento, estado, abrirPunto, probarFallo = false })
       // Ambas ciudades permanecen en el encuadre incluso sin puntos georreferenciados.
       mapa.fitBounds(L.latLngBounds([...Object.values(centros), ...ubicados]), { padding: [36, 36], maxZoom: 12, animate: false });
     } else if (ubicados.length) {
-      mapa.fitBounds(L.latLngBounds(ubicados), { padding: [40, 40], maxZoom: 14, animate: false });
+      mapa.fitBounds(L.latLngBounds(ubicados), { padding: [40, 40], maxZoom: 16, animate: false });
     } else mapa.setView(centros[ciudadActual], 13, { animate: false });
   }
 

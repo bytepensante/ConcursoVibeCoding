@@ -10,20 +10,21 @@ test('el catálogo inicial conserva entidades únicas y referencias válidas', (
     const ids = catalogo[key].map((item) => item.id);
     assert.equal(ids.length, new Set(ids).size, `IDs duplicados en ${key}`);
   }
-  assert.equal(catalogo.puntosEmbarque.length, 2);
-  assert.equal(catalogo.destinos.length, 4);
-  assert.equal(catalogo.salidasDirectas.length, 3);
+  assert.equal(catalogo.puntosEmbarque.length, 6);
+  assert.equal(catalogo.destinos.length, 10);
+  assert.equal(catalogo.salidasDirectas.length, 11);
   for (const punto of catalogo.puntosEmbarque) {
     assert.ok(catalogo.ciudadesSalida.some((ciudad) => ciudad.id === punto.ciudadId));
-    assert.equal(punto.coordenadas, null);
+    assert.ok(punto.coordenadas === null || (punto.coordenadas.latitud < 0 && punto.coordenadas.longitud < 0));
   }
   for (const salida of catalogo.salidasDirectas) {
     assert.ok(catalogo.puntosEmbarque.some((punto) => punto.id === salida.puntoEmbarqueId));
-    assert.ok(catalogo.destinos.some((destino) => destino.id === salida.destinoId && destino.region === 'Puno'));
+    assert.ok(catalogo.destinos.some((destino) => destino.id === salida.destinoId));
     assert.equal(salida.estadoVerificacion, 'Documentado, pendiente de verificar en campo');
     assert.equal(salida.fechaVerificacionCampo, null);
     assert.ok(salida.fuentes.length > 0);
     for (const fuente of salida.fuentes) {
+      if (fuente.tipo === 'pdf') { assert.ok([1, 2].includes(fuente.pagina)); assert.equal(fuente.archivo, 'terminales de puno.pdf'); continue; }
       const url = new URL(fuente.url);
       assert.equal(url.protocol, 'https:');
       assert.equal(url.hostname, 'consultasenlinea.mincetur.gob.pe');
@@ -33,7 +34,7 @@ test('el catálogo inicial conserva entidades únicas y referencias válidas', (
 
 test('cada salida conserva su ficha de sustento específica', () => {
   const fichas = { 'puno-capachica': '1449', 'juliaca-lampa': '11786', 'juliaca-santa-lucia': '2771' };
-  for (const salida of catalogo.salidasDirectas) {
+  for (const salida of catalogo.salidasDirectas.filter((salida) => fichas[salida.id])) {
     assert.equal(new URL(salida.fuentes[0].url).searchParams.get('cod_Ficha'), fichas[salida.id]);
   }
 });
@@ -53,7 +54,7 @@ test('un punto atiende varios destinos y un destino puede tener varios puntos', 
   ampliado.puntosEmbarque.push({ ...ampliado.puntosEmbarque[0], id: 'punto-de-prueba' });
   ampliado.salidasDirectas.push({ ...ampliado.salidasDirectas[0], id: 'salida-de-prueba', puntoEmbarqueId: 'punto-de-prueba' });
   assert.equal(buscarPuntos(ampliado, { destinoId: 'capachica' }).length, 2);
-  assert.equal(catalogo.puntosEmbarque.length, 2);
+  assert.equal(catalogo.puntosEmbarque.length, 6);
 });
 
 test('Llachón nunca se infiere como salida directa; su acceso corresponde a Puno', () => {
@@ -125,7 +126,7 @@ test('un filtro de tipo no convierte una salida existente en una salida ausente'
 test('buscar sin elegir ciudad conserva todos los puntos y sus salidas directas', () => {
   const destinos = buscarDestinos(catalogo, { ciudadId: '', consulta: '' });
   const ids = new Set(destinos.flatMap((destino) => destino.puntos.map((punto) => punto.id)));
-  assert.deepEqual(ids, new Set(['puno-lampa-costanera', 'juliaca-las-mercedes']));
+  assert.deepEqual(ids, new Set(catalogo.puntosEmbarque.map((punto) => punto.id)));
   const lampa = buscarDestinos(catalogo, { ciudadId: '', consulta: 'LAM' });
   assert.equal(lampa[0].puntos[0].ciudadId, 'juliaca');
 });

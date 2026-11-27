@@ -80,7 +80,7 @@ Los dos marcadores de demo son ficticios y no reducen estos pendientes. Una fich
 
 ## Interfaz inicial
 
-La app abre en el **mapa regional**, con **Todas las ciudades** seleccionado y el buscador visible. El encuadre incluye Puno y Juliaca y todos los puntos con coordenadas válidas. Al elegir Puno o Juliaca se filtra el mapa; Todas las ciudades restaura la vista conjunta. Los dos puntos documentados siguen sin coordenadas: no aparecen como marcadores hasta confirmar su ubicación. La demo opcional permite ver ambos ejemplos simulados juntos.
+La app abre en el **mapa de la provincia de Puno**, con Puno seleccionado y sus cuatro terminales georreferenciados desde el PDF. El buscador permanece visible. Juliaca conserva sus registros anteriores; Todas las ciudades permite la vista conjunta. El paradero hacia Capachica y Las Mercedes siguen sin coordenadas y permanecen en la lista como pendientes.
 
 Diseño adaptable a celular, selector de ciudad y búsqueda por nombre completo o parcial, ignorando mayúsculas y tildes (por ejemplo, `Llachon`, `LLACHÓN` o `llach`). Los resultados se agrupan por destino y muestran todos los puntos de las ciudades elegidas con salida directa registrada. Limpiar la búsqueda conserva el ámbito seleccionado.
 
@@ -118,17 +118,36 @@ No se añadieron mercados, plazas ni entradas reales que no estuvieran respaldad
 ## Guion breve para la demo (3 minutos)
 
 1. **Buscar dónde embarcar: Juliaca → Lampa.** Selecciona Juliaca, escribe `LAM` y pulsa **Buscar paradero**. Explica que la coincidencia parcial devuelve el Terminal Zonal Las Mercedes. Abre **Ver punto y todos sus destinos**: muestra la referencia pendiente, Lampa y Santa Lucía con su estado y su fuente propia. Cierra la ficha.
-2. **Explorar destinos desde el mapa.** Activa **Mostrar puntos simulados (solo demo)** y pulsa **Mapa**. Aclara que no hay coordenadas precisas confirmadas para los puntos documentados; el marcador naranja **S** es ficticio. Tócalo y muestra su ficha y destino simulado. Cierra la ficha y cambia a Puno: el marcador y la lista de pendientes cambian de ciudad. Desactiva la demo para mostrar que no se asignan pines inventados a los puntos reales.
+2. **Explorar destinos desde el mapa.** Selecciona Puno y pulsa **Mapa**. Hay cuatro marcadores documentados por el PDF. Toca Terminal Zonal Sur: su ficha muestra Ilave, Juli, Desaguadero y Yunguyo, fuente y página. Cambia de terminal para comprobar su propia lista de destinos. Si activas la demo opcional, aclara que los marcadores naranjas S son ficticios y no corresponden a estos cuatro terminales.
 3. **Distinguir destino de salida directa: Puno → Llachón.** Pulsa **Lista**, escribe `Llachon` sin tilde y busca. Muestra que reconoce **Llachón**, pero informa **No hay una salida directa registrada desde esta ciudad**. Revisa la referencia documentada vía Capachica y pulsa **Ver salida a Capachica** para encontrar el paradero del Jr. Lampa con Av. Costanera. Abre su ficha y señala **Ubicación pendiente de confirmar**. Como contraste opcional, busca `Atlantis`: aparece **Destino no encontrado**.
 
 En celular usa los botones **Lista / Mapa**. En escritorio se conservan los mismos pasos y funciones. No presentes el punto simulado como Las Mercedes ni como el paradero de Costanera.
 
 ## Verificación de recorridos
 
-Se revisaron ambos recorridos en **celular (390 × 844)** y **escritorio (1440 × 1000)**: búsqueda parcial, nombres sin tildes, cambio de ciudad en lista y mapa, apertura y cierre de fichas, fuentes por salida, destino desconocido, Llachón sin salida directa y puntos sin ubicación confirmada. La prueba del mapa usa únicamente los ejemplos ficticios identificados como simulados; las fichas documentadas se comprueban desde la lista y el apartado de pendientes del mapa.
+Se revisaron ambos recorridos en **celular (390 × 844)** y **escritorio (1440 × 1000)**: búsqueda parcial, nombres sin tildes, cambio de ciudad en lista y mapa, apertura y cierre de fichas, fuentes por salida, destino desconocido, Llachón sin salida directa y puntos sin ubicación confirmada. Con el PDF se comprobaron los cuatro marcadores documentados y sus listas completas de destinos. La demo ficticia continúa separada; las entradas sin coordenadas permanecen en la lista.
 
 La revisión corrigió los resúmenes de las tarjetas del catálogo para que indiquen los puntos con salida directa **desde la ciudad elegida**, en vez de combinar un total global con una acción de búsqueda local. Las comprobaciones y resultados de cada entrega están en el historial.
 
+## Importación del PDF de la provincia de Puno
+
+Fuente: `terminales de puno.pdf`, aportado por el usuario, revisado mediante extracción y renderizado de las dos páginas. La copia consultable se sirve en `/fuentes/terminales-de-puno.pdf`; cada punto nuevo, coordenada y salida guarda el nombre del archivo y la página. El documento es un inventario compilado: sus coordenadas se consideran documentadas, pero no verificadas en campo.
+
+| Punto | Página | Latitud | Longitud | Destinos explícitos |
+| --- | --- | --- | --- | --- |
+| Terminal Terrestre | 1 | -15.84362 | -70.01726 | Juliaca, Arequipa |
+| Terminal Zonal Sur | 1 | -15.84747 | -70.01504 | Ilave, Juli, Desaguadero, Yunguyo |
+| Terminal Zonal Norte | 1 | -15.84266 | -70.01739 | Juliaca |
+| Terminal Virgen de Fátima | 2 | -15.84099 | -70.02051 | Juliaca |
+
+Se importaron **4 puntos y 8 salidas explícitas**. Ninguno coincidía con las dos entradas previas; se conservaron sus IDs y datos. Resultado: **6 puntos totales, 4 visibles en el mapa, 2 pendientes de ubicación, 10 destinos y 11 salidas**. No se importaron filas de otras provincias ni se añadieron las filas de Juliaca del PDF: Las Mercedes y sus salidas se conservaron.
+
+Terminal Privado Turismo Mer está excluido del catálogo, del buscador y del mapa. La copia original del documento conserva su contenido íntegro, incluida la fila excluida. No se interpretan “otras ciudades” ni “zona norte” como destinos concretos. Arequipa se incluye porque el PDF la asigna expresamente al Terminal Terrestre, ampliando el alcance regional inicial. El Terminal Zonal Norte conserva la observación de operación irregular del PDF.
+
+Pendientes: coordenadas del paradero Jr. Lampa / Av. Costanera y de Las Mercedes; acceso preciso de Las Mercedes; operación actual, frecuencias, horarios, tarifas y operadores de las salidas. Las direcciones del PDF no se convierten en coordenadas de entradas o cruces. Las referencias de acceso continúan solo escritas salvo los ejemplos simulados.
+
+`node scripts/importar-pdf-puno.mjs` reproduce la transcripción revisada, actualiza entradas por ID/nombre y evita duplicados; no es un extractor genérico de PDFs. Si cambia el documento, hay que volver a contrastar sus filas y actualizar la transcripción. Las pruebas comparan nombres, signos, páginas y conjuntos de destinos de las cuatro filas con el catálogo.
+
 ## Historial y commits
 
-`HISTORIAL_PROMPTS.md` conserva íntegros los prompts 01–06, el mensaje de corrección del CSS, las herramientas de IA y los skills usados realmente. Los commits se deben realizar únicamente de **13:30 a 16:00, zona `America/Lima` (Perú)**. Comprueba la hora inmediatamente antes de cada commit; fuera de esa franja, deja los cambios sin commit.
+`HISTORIAL_PROMPTS.md` conserva íntegros los prompts 01–07, el mensaje de corrección del CSS, las herramientas de IA y los skills usados realmente. Los commits se deben realizar únicamente de **13:30 a 16:00, zona `America/Lima` (Perú)**. Comprueba la hora inmediatamente antes de cada commit; fuera de esa franja, deja los cambios sin commit.

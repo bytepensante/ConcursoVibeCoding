@@ -28,7 +28,7 @@ function puntosEnMapa() {
 function actualizarMapa() {
   const { ubicados, pendientes } = separarUbicaciones(catalogo.puntosEmbarque, origin.value);
   const simulados = puntosSimulados();
-  document.querySelector('#map-title').textContent = origin.value ? `Mapa de ${nombreCiudad(origin.value)}` : 'Mapa de la región Puno';
+  document.querySelector('#map-title').textContent = origin.value === 'puno' ? 'Mapa de la provincia de Puno' : origin.value ? `Mapa de ${nombreCiudad(origin.value)}` : 'Mapa de la región Puno';
   document.querySelector('#map-summary').textContent = `${ubicados.length} ${ubicados.length === 1 ? 'punto documentado ubicado' : 'puntos documentados ubicados'} · ${pendientes.length} ${pendientes.length === 1 ? 'ubicación pendiente' : 'ubicaciones pendientes'} de confirmar${simulados.length ? ` · ${simulados.length} ${simulados.length === 1 ? 'punto simulado' : 'puntos simulados'} (S), fuera del catálogo` : ''}`;
   document.querySelector('#map-pending').innerHTML = pendientes.length ? `<h4>Disponibles sin ubicación confirmada</h4><p>Estos puntos siguen en la lista y no tienen marcador.</p>${pendientes.map((punto) => `<button type="button" class="secondary-button" data-point="${escapeHTML(punto.id)}" aria-haspopup="dialog">${escapeHTML(punto.nombre)} · Ubicación pendiente de confirmar</button>`).join('')}` : '';
   document.querySelector('#demo-list').hidden = !simulados.length;
@@ -77,6 +77,7 @@ const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&'
 const nombreDestino = (id) => catalogo.destinos.find((destino) => destino.id === id)?.nombre ?? '';
 const nombreCiudad = (id) => id ? catalogo.ciudadesSalida.find((ciudad) => ciudad.id === id)?.nombre ?? '' : 'Todas las ciudades';
 const ambitoSalida = () => origin.value ? `desde ${nombreCiudad(origin.value)}` : 'en Puno y Juliaca';
+const etiquetaTipo = (punto) => ({ terminal_zonal: 'Terminal zonal', terminal_terrestre: 'Terminal terrestre', terminal: 'Terminal', paradero: 'Paradero' })[punto.tipo] ?? 'Punto de embarque';
 const icon = (type) => type === 'terminal_zonal'
   ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V6l7-3 7 3v15M9 21v-5h6v5M9 9h1m4 0h1M9 12h1m4 0h1"/></svg>'
   : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>';
@@ -101,7 +102,7 @@ function salidaHTML(salida, { desplegada = false, nivel = 5, simulado = false } 
 
 function puntoHTML(punto) {
   return `<article class="point-card">
-    <div class="card-top"><span class="point-icon">${icon(punto.tipo)}</span><span class="city-label">${escapeHTML(nombreCiudad(punto.ciudadId))}</span><span class="type-label">${punto.tipo === 'terminal_zonal' ? 'Terminal zonal' : 'Paradero'}</span></div>
+    <div class="card-top"><span class="point-icon">${icon(punto.tipo)}</span><span class="city-label">${escapeHTML(nombreCiudad(punto.ciudadId))}</span><span class="type-label">${escapeHTML(etiquetaTipo(punto))}</span></div>
     <h4 class="point-name">${escapeHTML(punto.nombre)}</h4>
     <p class="point-reference">${escapeHTML(punto.referencia)}</p>
     <div class="departures"><p class="small-label">SALIDA DIRECTA DOCUMENTADA</p>${punto.salidas.map((salida) => salidaHTML(salida)).join('')}</div>
@@ -157,7 +158,7 @@ function abrirPunto(id) {
   // El detalle conserva todas las salidas del punto, independientemente de la búsqueda.
   const salidas = punto.simulado ? punto.salidas : catalogo.salidasDirectas.filter((salida) => salida.puntoEmbarqueId === punto.id);
   const ubicacion = punto.simulado ? '<p class="demo-warning">Simulado: coordenadas, punto y destino ficticios. No usar para viajar.</p>' : tieneCoordenadas(punto) ? `<p>Coordenadas: ${punto.coordenadas.latitud}, ${punto.coordenadas.longitud}</p>${fuentesHTML(punto.fuentesCoordenadas)}` : '<p class="catalog-footnote">Ubicación pendiente de confirmar</p>';
-  document.querySelector('#point-detail-content').innerHTML = `<p class="eyebrow">${escapeHTML(nombreCiudad(punto.ciudadId))} · ${punto.simulado ? 'SIMULADO' : punto.tipo === 'terminal_zonal' ? 'TERMINAL ZONAL' : 'PARADERO'}</p><h2 id="point-detail-title">${escapeHTML(punto.nombre)}</h2><section class="detail-reference"><h3>Referencia del punto de embarque</h3><p>${escapeHTML(punto.referencia)}</p>${ubicacion}</section>${referenciasHTML(punto)}<section class="detail-departures"><h3>Todos los destinos de este punto</h3><p class="detail-caption">${punto.simulado ? 'Demostración separada del catálogo documentado.' : 'Salidas directas registradas. Confirma el servicio antes de viajar.'}</p>${salidas.map((salida) => salidaHTML(salida, { desplegada: true, nivel: 4, simulado: punto.simulado })).join('')}</section>`;
+  document.querySelector('#point-detail-content').innerHTML = `<p class="eyebrow">${escapeHTML(nombreCiudad(punto.ciudadId))} · ${punto.simulado ? 'SIMULADO' : escapeHTML(etiquetaTipo(punto).toLocaleUpperCase('es'))}</p><h2 id="point-detail-title">${escapeHTML(punto.nombre)}</h2><section class="detail-reference"><h3>Referencia del punto de embarque</h3><p>${escapeHTML(punto.referencia)}</p>${ubicacion}${punto.observaciones ? `<p class="catalog-footnote">${escapeHTML(punto.observaciones)}</p>` : ''}</section>${referenciasHTML(punto)}<section class="detail-departures"><h3>Todos los destinos de este punto</h3><p class="detail-caption">${punto.simulado ? 'Demostración separada del catálogo documentado.' : 'Salidas directas registradas. Confirma el servicio antes de viajar.'}</p>${salidas.map((salida) => salidaHTML(salida, { desplegada: true, nivel: 4, simulado: punto.simulado })).join('')}</section>`;
   if (tieneCoordenadas(punto) || referenciasUbicables(punto).length) {
     cambiarVista('mapa');
     document.querySelector('#map-panel').scrollIntoView({ behavior: 'instant', block: 'start' });

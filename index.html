@@ -49,7 +49,7 @@
 
       <section id="buscador" class="search-panel wrapper" aria-label="Buscar puntos de embarque">
         <form id="search-form">
-          <div class="field"><label for="origin">¿Desde dónde sales?</label><div class="select-wrap"><select id="origin" name="origin"><option value="">Todas las ciudades</option><option value="puno">Puno</option><option value="juliaca">Juliaca</option></select></div></div>
+          <div class="field"><label for="origin">¿Desde dónde sales?</label><div class="select-wrap"><select id="origin" name="origin"><option value="">Todas las ciudades</option><option value="puno" selected>Puno</option><option value="juliaca">Juliaca</option></select></div></div>
           <div class="field destination-field"><label for="destination">¿A dónde quieres ir?</label><input id="destination" name="destination" type="search" placeholder="Escribe un destino, p. ej. Capachica" aria-describedby="search-help" autocomplete="off" /></div>
           <button class="primary-button" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Buscar paradero</button>
         </form>
@@ -70,9 +70,9 @@
             <section id="demo-list" class="demo-section" aria-label="Demostración separada del catálogo" hidden></section>
           </div>
           <section id="map-panel" aria-labelledby="map-title">
-            <h3 id="map-title">Mapa de la región Puno</h3>
+            <h3 id="map-title">Mapa de la provincia de Puno</h3>
             <div id="map" aria-label="Mapa interactivo de puntos de embarque"></div>
-            <p class="map-caption">Puno y Juliaca: puntos con coordenadas disponibles. Las ubicaciones pendientes se consultan en la lista.</p>
+            <p class="map-caption">Coordenadas documentadas en el PDF aportado. Las ubicaciones pendientes se consultan en la lista. Puedes cambiar a Juliaca o Todas las ciudades.</p>
             <p id="map-summary" class="map-summary"></p>
             <div class="map-legend" aria-label="Leyenda del mapa"><span><b aria-hidden="true">●</b> Punto de embarque (S: simulado)</span><span><b class="reference-symbol" aria-hidden="true">◆</b> Referencia para llegar</span></div>
             <p id="map-status" class="map-status" role="status" aria-live="polite">Abre la vista de mapa para cargarla.</p>
