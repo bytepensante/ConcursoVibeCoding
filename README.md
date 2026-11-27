@@ -11,7 +11,9 @@ npm install
 npm run dev
 ```
 
-Abre la URL local que imprime Vite. Para generar y revisar la versión de producción:
+Abre la URL local que imprime Vite, normalmente `http://127.0.0.1:5173/`. Mantén el servidor en ejecución mientras usas la aplicación. Abrir `index.html` con doble clic (`file://`) permite ver los estilos y un aviso de ayuda, pero el catálogo y los filtros requieren el servidor de Vite.
+
+Para generar y revisar la versión de producción:
 
 ```sh
 npm run build

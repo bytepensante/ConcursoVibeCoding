@@ -1,4 +1,3 @@
-import './style.css';
 import catalogo from './data/catalogo.json';
 import { buscarAccesos, buscarPuntos } from './catalogo.js';
 

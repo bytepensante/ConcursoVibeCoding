@@ -39,3 +39,18 @@ Crea una pantalla inicial adaptada a celular y verifica que el proyecto arranca 
 \
 Crea HISTORIAL_PROMPTS.md con las herramientas de IA y los skills realmente utilizados. Guarda el texto completo de este mensaje como Prompt 01. Haz commits únicamente dentro del horario oficial del concurso, de 1:30 p. m. a 4:00 p. m., hora de Perú.
 ```
+
+## Prompt 02
+
+```text
+No esta funcionando el css
+```
+
+### Cambios y verificación
+
+- Se detectó que la página se había abierto mediante `file://`. El CSS dependía de un import desde el módulo JavaScript de Vite, que no se ejecuta de esa forma.
+- Se enlazó el CSS directamente en el HTML con una ruta relativa, se retiró el import duplicado de JavaScript y se agregó un aviso para abrir la aplicación con el servidor local cuando se accede al archivo directamente.
+- Se aclaró en README que el servidor debe mantenerse activo para usar el catálogo y los filtros.
+- Se ejecutaron `npm run build` y `npm test`: compilación correcta y cinco pruebas aprobadas.
+- Se abrió `http://127.0.0.1:5173/` y se comprobó visualmente la interfaz con estilos y el catálogo cargado. Se dejó la vista local abierta con Vite en ejecución para continuar la revisión del usuario.
+- Se usaron las mismas herramientas de Codex y el navegador integrado descritos arriba; no se incorporaron otros skills ni herramientas de IA.

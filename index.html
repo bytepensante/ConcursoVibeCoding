@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#153d3b" />
     <meta name="description" content="Encuentra puntos de embarque del transporte local desde Puno y Juliaca. Consulta destinos, referencias y fuentes documentales." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./src/style.css" />
     <title>Rumbo Puno · Encuentra dónde embarcar</title>
   </head>
   <body>
@@ -17,6 +18,11 @@
     </header>
 
     <main>
+      <aside id="local-preview-help" class="local-preview-help wrapper" hidden>
+        <strong>Estás viendo el archivo HTML directamente.</strong>
+        <p>Para cargar el catálogo y usar los filtros, ejecuta <code>npm run dev</code> en la carpeta del proyecto y abre la dirección que imprime Vite.</p>
+        <a href="http://127.0.0.1:5173/">Abrir Rumbo Puno en el servidor local</a>
+      </aside>
       <section class="hero wrapper" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow"><span></span> TRANSPORTE LOCAL · REGIÓN PUNO</p>
@@ -66,6 +72,11 @@
     </main>
     <footer class="site-footer wrapper"><a class="brand footer-brand" href="./">rumbo<span class="brand-region">puno</span></a><p>Una región, muchos caminos.</p><span>Catálogo inicial · Puno, Perú</span></footer>
     <noscript><p class="wrapper">Activa JavaScript para consultar el catálogo local de puntos de embarque.</p></noscript>
-    <script type="module" src="/src/main.js"></script>
+    <script>
+      if (window.location.protocol === 'file:') {
+        document.querySelector('#local-preview-help').hidden = false;
+      }
+    </script>
+    <script type="module" src="./src/main.js"></script>
   </body>
 </html>

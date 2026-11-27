@@ -954,6 +954,20 @@ summary:hover {
     transition:none!important
   }
 }
+.local-preview-help {
+  margin-top:24px;
+  padding:20px;
+  border:1px solid #d5dfce;
+  border-radius:10px;
+  background:#eef3e9;
+}
+.local-preview-help p {
+  margin-block:8px;
+}
+.local-preview-help code {
+  font-size:1rem;
+  font-weight:600;
+}
 .small-label,.destination-topline {
   font-size:.75rem
 }
