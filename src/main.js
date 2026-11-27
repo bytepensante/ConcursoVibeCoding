@@ -28,7 +28,7 @@ function actualizarMapa() {
   const { ubicados, pendientes } = separarUbicaciones(catalogo.puntosEmbarque, origin.value);
   const simulados = puntosSimulados();
   document.querySelector('#map-title').textContent = `Mapa de ${nombreCiudad(origin.value)}`;
-  document.querySelector('#map-summary').textContent = `${ubicados.length} puntos documentados ubicados · ${pendientes.length} pendientes de confirmar${simulados.length ? ` · ${simulados.length} punto simulado (S), ajeno al catálogo` : ''}`;
+  document.querySelector('#map-summary').textContent = `${ubicados.length} ${ubicados.length === 1 ? 'punto documentado ubicado' : 'puntos documentados ubicados'} · ${pendientes.length} ${pendientes.length === 1 ? 'ubicación pendiente' : 'ubicaciones pendientes'} de confirmar${simulados.length ? ` · ${simulados.length} punto simulado (S), ajeno al catálogo` : ''}`;
   document.querySelector('#map-pending').innerHTML = pendientes.length ? `<h4>Disponibles sin ubicación confirmada</h4><p>Estos puntos siguen en la lista y no tienen marcador.</p>${pendientes.map((punto) => `<button type="button" class="secondary-button" data-point="${escapeHTML(punto.id)}" aria-haspopup="dialog">${escapeHTML(punto.nombre)} · Ubicación pendiente de confirmar</button>`).join('')}` : '';
   document.querySelector('#demo-list').hidden = !simulados.length;
   document.querySelector('#demo-list').innerHTML = simulados.length ? `<h3>Demostración separada · Simulado</h3><p>Puntos y destinos ficticios. No forman parte de los resultados del buscador ni sirven para viajar.</p>${simulados.map((punto) => `<article class="demo-card"><h4>${escapeHTML(punto.nombre)}</h4><p>Ubicación simulada, sin fuente geográfica verificada.</p><button type="button" class="secondary-button" data-point="${escapeHTML(punto.id)}" aria-haspopup="dialog">Ver ficha simulada y centrar mapa</button></article>`).join('')}` : '';
@@ -149,11 +149,16 @@ function abrirPunto(id) {
   detail.showModal();
 }
 
-document.querySelector('#destination-list').innerHTML = catalogo.destinos.map((destino) => {
-  const salidas = catalogo.salidasDirectas.filter((salida) => salida.destinoId === destino.id);
-  const acceso = catalogo.accesosDocumentados.find((item) => item.destinoId === destino.id);
-  return `<button class="destination-card" type="button" data-destination="${escapeHTML(destino.id)}"><span class="destination-topline">PROVINCIA DE ${escapeHTML(destino.provincia.toLocaleUpperCase('es'))}</span><strong>${escapeHTML(destino.nombre)}</strong><span>${salidas.length ? `${salidas.length} ${salidas.length === 1 ? 'salida directa documentada' : 'salidas directas documentadas'}` : acceso ? `Vía ${escapeHTML(nombreDestino(acceso.viaDestinoId))} · Sin salida directa registrada` : 'Sin salida directa registrada'}</span><span class="destination-cta">Buscar desde ${escapeHTML(nombreCiudad(origin.value))}</span></button>`;
-}).join('');
+function renderCatalogoDestinos() {
+  const ciudad = escapeHTML(nombreCiudad(origin.value));
+  const destinos = buscarDestinos(catalogo, { ciudadId: origin.value });
+  document.querySelector('#destination-list').innerHTML = destinos.map((destino) => {
+    const resumen = destino.puntos.length
+      ? `${destino.puntos.length} ${destino.puntos.length === 1 ? 'punto con salida directa' : 'puntos con salida directa'} desde ${ciudad}`
+      : `Sin salida directa registrada desde ${ciudad}${destino.accesos.length ? ` · Referencia vía ${escapeHTML(nombreDestino(destino.accesos[0].viaDestinoId))}` : ''}`;
+    return `<button class="destination-card" type="button" data-destination="${escapeHTML(destino.id)}"><span class="destination-topline">PROVINCIA DE ${escapeHTML(destino.provincia.toLocaleUpperCase('es'))}</span><strong>${escapeHTML(destino.nombre)}</strong><span>${resumen}</span><span class="destination-cta">Buscar desde ${ciudad}</span></button>`;
+  }).join('');
+}
 
 document.querySelector('#search-form').addEventListener('submit', (event) => {
   event.preventDefault();
@@ -165,7 +170,7 @@ origin.addEventListener('change', () => {
   puntoSeleccionado = null;
   render();
   actualizarMapa();
-  document.querySelectorAll('.destination-cta').forEach((element) => { element.textContent = `Buscar desde ${nombreCiudad(origin.value)}`; });
+  renderCatalogoDestinos();
 });
 destination.addEventListener('input', render);
 document.querySelector('.filter-bar').addEventListener('click', (event) => {
@@ -218,3 +223,4 @@ detail.addEventListener('close', () => {
 });
 render();
 actualizarMapa();
+renderCatalogoDestinos();

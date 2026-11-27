@@ -115,3 +115,32 @@ En celular, permite alternar fácilmente entre lista y mapa. Comprueba que cambi
 - Seleccionar la ficha simulada desde la lista cambia a mapa, centra y resalta el marcador correspondiente. Se comprobó en ambas ciudades.
 - Con `?probarMapaSinBase=1` en desarrollo se provocaron errores reales de las imágenes de la capa, se observó el aviso de fallo y se abrió un marcador. Después se cambió a Juliaca, se volvió a Lista, se buscó Lampa y se abrió la ficha documentada de Las Mercedes con sus destinos y fuentes. El fallo de la base no bloqueó esas funciones.
 - Los dos puntos documentados siguen sin coordenadas y no reciben marcadores. Los ejemplos se activan explícitamente y nunca se mezclan con los resultados del buscador.
+
+## Prompt 04
+
+Texto completo recibido, conservando los caracteres de escape del mensaje:
+
+```text
+Revisa Rumbo Puno contra los dos recorridos principales: buscar un destino y encontrar dónde embarcar, y tocar un punto en el mapa para ver sus destinos. Prueba ambos en pantalla de celular y escritorio. Verifica el cambio de ciudad, la búsqueda sin tildes, el caso sin salida directa y la ficha de un punto con ubicación pendiente. Corrige los fallos que encuentres y ejecuta npm run build.\
+\
+Completa README.md con los pasos para ejecutar la app, la estructura del catálogo, las fuentes, los datos pendientes de verificar y un guion breve para la demo. El guion debe mostrar la búsqueda Juliaca → Lampa, la exploración de un punto en el mapa y el caso Puno → Llachón.\
+\
+Guarda este mensaje íntegro como Prompt 04. Comprueba que HISTORIAL_PROMPTS.md contiene las herramientas de IA, los skills realmente utilizados y el texto exacto de los prompts enviados, incluidos los de corrección. Resume qué probaste y qué datos quedan pendientes de confirmar.
+```
+
+### Revisión del Prompt 04
+
+- Se probaron ambos recorridos con el navegador integrado en **390 × 844** y **1440 × 1000**: buscar Lampa desde Juliaca y abrir Las Mercedes; tocar un marcador simulado y consultar su destino en la ficha compartida.
+- En ambas pantallas se comprobó el cambio de ciudad en lista y mapa, sin conservar el marcador de la ciudad anterior. También se comprobó `Llachon` / `LLACHON`, el mensaje de ausencia de salida directa y la referencia vía Capachica.
+- Se verificaron las fichas de Las Mercedes y Jr. Lampa con Av. Costanera: referencia, todos sus destinos, estados, fuentes correspondientes y **Ubicación pendiente de confirmar**. También se distinguió el destino desconocido `Atlantis`.
+- Se corrigió una inconsistencia: las tarjetas de destinos mostraban el número global de salidas junto a una búsqueda desde la ciudad seleccionada. Ahora su resumen refleja los puntos con salida directa desde esa ciudad y el acceso intermedio solo cuando corresponde al origen.
+- Se corrigió la concordancia singular/plural del resumen de ubicaciones pendientes del mapa.
+- README ampliado con instalación reproducible, arranque, compilación, preview, estructura de archivos y catálogo, fuentes, limitaciones de datos y guion de los tres escenarios solicitados.
+- Se utilizaron las mismas herramientas de IA y skills enumerados al inicio del historial: Codex, ejecución PowerShell/Node/npm, edición con `apply_patch`, reloj y navegador integrado. No se utilizaron otros modelos, subagentes, generación de imágenes ni nuevos skills.
+
+### Resultado final del Prompt 04
+
+- `npm test`: **15 pruebas aprobadas**. `npm run build`: **compilación correcta**. Sin errores de consola en las pruebas normales y sin desbordamiento horizontal en los tamaños revisados.
+- Corrección comprobada en celular y escritorio: Lampa indica **Sin salida directa registrada desde Puno** al elegir Puno y **1 punto con salida directa desde Juliaca** al elegir Juliaca. El buscador y la ficha de Las Mercedes siguen funcionando tras la corrección.
+- Auditoría literal del historial: se compararon los cuatro mensajes completos y la corrección **No esta funcionando el css** con los textos originales, normalizando solo los saltos de línea CRLF/LF. Los cinco textos coinciden; los encabezados Prompt 01–04 aparecen una sola vez. Se verificaron las secciones de herramientas y skills frente a lo realmente usado en esta conversación.
+- Pendientes conservados: coordenadas de los dos puntos y sus fuentes geográficas, dirección/entrada precisa de Las Mercedes, verificación de campo y operación actual de las tres salidas, horarios, frecuencias, tarifas y operadores. El acceso a Llachón vía Capachica sigue siendo una referencia documental, no una salida directa ni un servicio confirmado.

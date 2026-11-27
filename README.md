@@ -7,11 +7,13 @@ Web en español para encontrar puntos de embarque del transporte local dentro de
 Requiere Node.js 20.19+ o 22.12+ y npm.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
 Abre la URL local que imprime Vite, normalmente `http://127.0.0.1:5173/`. Mantén el servidor en ejecución mientras usas la aplicación. Abrir `index.html` con doble clic (`file://`) permite ver los estilos y un aviso de ayuda, pero el catálogo y los filtros requieren el servidor de Vite.
+
+`npm ci` instala las versiones del archivo `package-lock.json`. Usa `npm install` si necesitas cambiar dependencias. No se necesitan claves, archivo `.env` ni configuración de backend. Solo el mapa base necesita conexión a Internet; el buscador y las fichas usan el catálogo local.
 
 Para generar y revisar la versión de producción:
 
@@ -21,6 +23,23 @@ npm run preview
 ```
 
 `dist/` contiene la web compilada. `npm test` comprueba integridad del catálogo, relaciones, fuentes y filtros, incluida la distinción entre salidas directas y el acceso a Llachón.
+
+`npm run preview` sirve la compilación, normalmente en `http://127.0.0.1:4173/`. No abras el HTML de `dist/` directamente. Si un puerto está ocupado, usa la URL que imprima Vite.
+
+## Estructura del proyecto
+
+```text
+index.html                    Pantalla y estructura accesible
+src/main.js                   Buscador, fichas y alternancia de vistas
+src/catalogo.js               Consultas y normalización de nombres
+src/ubicaciones.js            Validación y separación de ubicaciones
+src/mapa.js                   Leaflet, marcadores y fallos del mapa base
+src/style.css                 Estilos adaptables a celular y escritorio
+src/data/catalogo.json        Registros documentados
+src/data/demo-mapa.json       Ejemplos ficticios separados y optativos
+tests/                        Pruebas de catálogo, búsqueda y ubicaciones
+HISTORIAL_PROMPTS.md           Mensajes íntegros, herramientas y verificaciones
+```
 
 ## Modelo de datos
 
@@ -45,6 +64,18 @@ Para ampliar el catálogo, reutiliza los IDs de puntos y destinos existentes y a
 
 Las tres salidas tienen el estado **Documentado, pendiente de verificar en campo**. Llachón pertenece al catálogo, con acceso desde Puno vía Capachica según la ficha 1449; no se registra como salida directa. Las fichas describen accesos a recursos turísticos y no garantizan el funcionamiento actual del servicio.
 
+Las fuentes de cada salida se guardan en su arreglo `fuentes`, con entidad, título, URL, sección y nota del tramo respaldado. No se usan las coordenadas de un recurso turístico como si fueran las de su paradero. El mapa base y sus datos pertenecen a [OpenStreetMap](https://www.openstreetmap.org/copyright); la integración usa [Leaflet](https://leafletjs.com/).
+
+## Datos pendientes de confirmar
+
+- **Ubicación precisa de ambos puntos**: Jr. Lampa con Av. Costanera (Puno) y Terminal Zonal Las Mercedes (Juliaca). Ambos conservan `coordenadas: null` y `fuentesCoordenadas: []`, por eso no tienen marcadores documentados.
+- **Referencia de acceso a Las Mercedes**: su dirección y entrada exactas siguen pendientes. En Puno existe la referencia documental de la intersección, pero falta confirmar el punto de embarque preciso.
+- **Operación actual de las tres salidas**: visita de campo pendiente para Puno–Capachica, Juliaca–Lampa y Juliaca–Santa Lucía. `fechaVerificacionCampo` sigue en `null` para todas.
+- **Horarios, frecuencias, tarifas y operadores**: no están confirmados y no se publican.
+- **Continuación a Llachón**: solo se presenta como referencia documental en dos tramos vía Capachica. El catálogo no acredita una salida directa desde Puno ni confirma la operación actual de esos tramos.
+
+Los dos marcadores de demo son ficticios y no reducen estos pendientes. Una ficha documental o un mapa base no equivale a una verificación en campo.
+
 ## Interfaz inicial
 
 Diseño adaptable a celular, selector de Puno o Juliaca y búsqueda por nombre completo o parcial, ignorando mayúsculas y tildes (por ejemplo, `Llachon`, `LLACHÓN` o `llach`). Los resultados se agrupan por destino y muestran todos los puntos de la ciudad elegida que tienen una salida directa registrada. Limpiar la búsqueda conserva la ciudad seleccionada.
@@ -66,6 +97,20 @@ No incluye horarios, tarifas, reservas, ubicación del usuario ni validaciones d
 
 Para reproducir un fallo de teselas **solo en desarrollo**, abre `http://127.0.0.1:5173/?probarMapaSinBase=1`. La capa solicita imágenes locales inexistentes para disparar los eventos reales de error de Leaflet. Activa la demo, prueba un marcador, vuelve a Lista, busca Lampa desde Juliaca y abre Las Mercedes. Este parámetro no cambia la capa de producción. No se simula una verificación geográfica.
 
+## Guion breve para la demo (3 minutos)
+
+1. **Buscar dónde embarcar: Juliaca → Lampa.** Selecciona Juliaca, escribe `LAM` y pulsa **Buscar paradero**. Explica que la coincidencia parcial devuelve el Terminal Zonal Las Mercedes. Abre **Ver punto y todos sus destinos**: muestra la referencia pendiente, Lampa y Santa Lucía con su estado y su fuente propia. Cierra la ficha.
+2. **Explorar destinos desde el mapa.** Activa **Mostrar puntos simulados (solo demo)** y pulsa **Mapa**. Aclara que no hay coordenadas precisas confirmadas para los puntos documentados; el marcador naranja **S** es ficticio. Tócalo y muestra su ficha y destino simulado. Cierra la ficha y cambia a Puno: el marcador y la lista de pendientes cambian de ciudad. Desactiva la demo para mostrar que no se asignan pines inventados a los puntos reales.
+3. **Distinguir destino de salida directa: Puno → Llachón.** Pulsa **Lista**, escribe `Llachon` sin tilde y busca. Muestra que reconoce **Llachón**, pero informa **No hay una salida directa registrada desde esta ciudad**. Revisa la referencia documentada vía Capachica y pulsa **Ver salida a Capachica** para encontrar el paradero del Jr. Lampa con Av. Costanera. Abre su ficha y señala **Ubicación pendiente de confirmar**. Como contraste opcional, busca `Atlantis`: aparece **Destino no encontrado**.
+
+En celular usa los botones **Lista / Mapa**. En escritorio se conservan los mismos pasos y funciones. No presentes el punto simulado como Las Mercedes ni como el paradero de Costanera.
+
+## Verificación de recorridos
+
+Se revisaron ambos recorridos en **celular (390 × 844)** y **escritorio (1440 × 1000)**: búsqueda parcial, nombres sin tildes, cambio de ciudad en lista y mapa, apertura y cierre de fichas, fuentes por salida, destino desconocido, Llachón sin salida directa y puntos sin ubicación confirmada. La prueba del mapa usa únicamente los ejemplos ficticios identificados como simulados; las fichas documentadas se comprueban desde la lista y el apartado de pendientes del mapa.
+
+La revisión corrigió los resúmenes de las tarjetas del catálogo para que indiquen los puntos con salida directa **desde la ciudad elegida**, en vez de combinar un total global con una acción de búsqueda local. Las comprobaciones y resultados de cada entrega están en el historial.
+
 ## Historial y commits
 
-`HISTORIAL_PROMPTS.md` conserva el Prompt 01 y las herramientas de IA y skills usados realmente. Los commits se deben realizar únicamente de **13:30 a 16:00, zona `America/Lima` (Perú)**. Comprueba la hora inmediatamente antes de cada commit; fuera de esa franja, deja los cambios sin commit.
+`HISTORIAL_PROMPTS.md` conserva íntegros los prompts 01–04, el mensaje de corrección del CSS, las herramientas de IA y los skills usados realmente. Los commits se deben realizar únicamente de **13:30 a 16:00, zona `America/Lima` (Perú)**. Comprueba la hora inmediatamente antes de cada commit; fuera de esa franja, deja los cambios sin commit.
